@@ -23,6 +23,11 @@
             border-radius: 0.75rem; padding: 1.25rem 1.25rem 1.5rem;
         }
         .guide-toc h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 0.9rem; }
+        .toc-details { margin: 0; }
+        .toc-details summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.9rem; user-select: none; }
+        .toc-details summary::-webkit-details-marker { display: none; }
+        .toc-details summary .fa-chevron-down { transition: transform 0.2s; font-size: 0.7rem; }
+        .toc-details[open] summary .fa-chevron-down { transform: rotate(180deg); }
         .guide-toc ul { list-style: none; margin: 0; padding: 0; }
         .guide-toc ul ul { padding-left: 1rem; margin-top: 0.25rem; }
         .guide-toc a {
@@ -68,8 +73,8 @@
         .guide-content .table-scroll { overflow-x: auto; }
         .guide-content .ref-table td:first-child {
             font-family: var(--font-mono); font-weight: 700; text-align: center; white-space: nowrap;
-            color: #141414; background: var(--accent); border-radius: 999px;
-            width: 2.1em; min-width: 2.1em; line-height: 1;
+            color: #141414; background: var(--accent); border-color: var(--accent);
+            width: 2.2em; min-width: 2.2em;
         }
         .guide-content .ref-table th:first-child { text-align: center; }
         .guide-content .ref-table th:nth-child(2) { white-space: nowrap; }
@@ -99,15 +104,50 @@
         .back-top.show { opacity: 1; pointer-events: auto; }
         .back-top:hover { background: var(--accent-glow); }
 
-        /* ── Responsive ── */
+        /* ── Responsive: layout collapse (tablet / small desktop) ── */
         @media (max-width: 960px) {
             .guide-layout { flex-direction: column; padding: 0 1rem 3rem; gap: 1rem; }
-            .guide-toc { width: 100%; position: static; max-height: 300px; margin-top: 1rem; }
+            .guide-toc { width: 100%; position: static; max-height: none; margin-top: 1rem; }
             .guide-content { padding-top: 1rem; }
             .guide-hero { padding: 2rem 1.25rem 1.75rem; margin-top: 1rem; }
             .guide-hero h1 { font-size: 1.6rem; }
-            .guide-content table { font-size: 0.8125rem; }
-            .guide-content th, .guide-content td { padding: 0.5rem 0.6rem; }
+        }
+
+        /* ── Responsive: stack tables into labeled cards (mobile) ── */
+        @media (max-width: 700px) {
+            .guide-hero { padding: 1.5rem 1.1rem 1.4rem; margin-top: 0.5rem; }
+            .guide-hero h1 { font-size: 1.45rem; }
+            .guide-hero p { font-size: 0.875rem; margin-bottom: 1rem; }
+            .guide-hero .btn { font-size: 0.8125rem; padding: 0.45rem 0.85rem; }
+            .guide-hero .badge { font-size: 0.66rem; }
+            .guide-toc { padding: 1rem 1rem 0.9rem; }
+
+            .guide-content .table-scroll { overflow: visible; }
+            .guide-content colgroup { display: none; }
+            .guide-content table, .guide-content thead, .guide-content tbody,
+            .guide-content tr, .guide-content th, .guide-content td { display: block; width: 100%; box-sizing: border-box; }
+            .guide-content thead { display: none; }
+            .guide-content table { border: none; margin: 0.75rem 0 1.25rem; }
+            .guide-content tbody tr { border: 1px solid var(--border); border-radius: 0.7rem; margin-bottom: 0.8rem; background: var(--bg-card); overflow: hidden; }
+            .guide-content tbody tr:hover, .guide-content tbody tr:nth-child(even) { background: var(--bg-card); }
+            .guide-content td { border: none; border-bottom: 1px solid var(--border); padding: 0.55rem 0.9rem; text-align: left; font-size: 0.875rem; line-height: 1.65; }
+            .guide-content td:last-child { border-bottom: none; }
+            .guide-content td::before {
+                content: attr(data-label);
+                display: block; font-size: 0.66rem; font-weight: 600;
+                letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.25rem;
+            }
+            .guide-content td:not([data-label])::before { display: none; }
+            /* ref-table: number badge stays a chip, control name stands out */
+            .guide-content .ref-table td:first-child {
+                display: inline-block; width: 2em; height: 2em; line-height: 2em;
+                min-width: 0; border-radius: 999px; background: var(--accent);
+                color: #141414; text-align: center; font-weight: 700; font-size: 0.9rem;
+                margin: 0.6rem 0 0.2rem 0.9rem; padding: 0; border: none;
+            }
+            .guide-content .ref-table td:first-child::before,
+            .guide-content .ref-table td:nth-child(2)::before { display: none; }
+            .guide-content .ref-table td:nth-child(2) { font-weight: 600; color: var(--text-primary); font-size: 1rem; }
         }
 
     </style>
@@ -149,7 +189,8 @@
 
 <div class="guide-layout">
     <aside class="guide-toc">
-        <h4>目录 · Contents</h4>
+        <details class="toc-details" open>
+            <summary><span>目录 · Contents</span><i class="fas fa-chevron-down"></i></summary>
 <nav id="TOC" role="doc-toc">
 <ul>
 
@@ -162,6 +203,7 @@
 </ul></li>
 </ul>
 </nav>
+        </details>
     </aside>
     <main class="guide-content">
 <blockquote class="callout-info">
@@ -169,7 +211,7 @@
 </blockquote>
 <hr />
 <h2 id="开始之前连接与登录">0. 开始之前：连接与登录</h2>
-<table>
+<div class="table-scroll"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -182,23 +224,23 @@
 </thead>
 <tbody>
 <tr>
-<td>1. 启动服务</td>
-<td>在电台电脑上运行 <code>python server.py</code>（或 Windows 安装版/桌面启动器），服务默认监听 <code>0.0.0.0:8888</code>，HTTPS 优先（首次运行自动生成自签名证书）。</td>
+<td data-label="步骤">1. 启动服务</td>
+<td data-label="说明">在电台电脑上运行 <code>python server.py</code>（或 Windows 安装版/桌面启动器），服务默认监听 <code>0.0.0.0:8888</code>，HTTPS 优先（首次运行自动生成自签名证书）。</td>
 </tr>
 <tr>
-<td>2. 打开页面</td>
-<td>手机/电脑浏览器访问 <code>https://&lt;服务器IP&gt;:8888</code>（局域网）或 <code>http://localhost:8888</code>（本机）。iPhone 上建议用 Safari 并「添加到主屏幕」以获得 PWA 全屏体验。</td>
+<td data-label="步骤">2. 打开页面</td>
+<td data-label="说明">手机/电脑浏览器访问 <code>https://&lt;服务器IP&gt;:8888</code>（局域网）或 <code>http://localhost:8888</code>（本机）。iPhone 上建议用 Safari 并「添加到主屏幕」以获得 PWA 全屏体验。</td>
 </tr>
 <tr>
-<td>3. 登录</td>
-<td>输入共享密码（服务启动时由 <code>FT710_WEB_PASSWORD</code> 或安装向导设置），点 <strong>Login</strong>。成功后在 <code>ft710_auth</code> Cookie（30 天有效）；密码错误返回 401，5 分钟内连续 5 次失败会触发 429 限流，需等待后再试。</td>
+<td data-label="步骤">3. 登录</td>
+<td data-label="说明">输入共享密码（服务启动时由 <code>FT710_WEB_PASSWORD</code> 或安装向导设置），点 <strong>Login</strong>。成功后在 <code>ft710_auth</code> Cookie（30 天有效）；密码错误返回 401，5 分钟内连续 5 次失败会触发 429 限流，需等待后再试。</td>
 </tr>
 <tr>
-<td>4. 建立连接</td>
-<td>手机端：点顶栏 <strong>⏻</strong> 开始连接（见控件 5）；桌面端打开页面后自动连接。状态栏 ●Serial 变绿表示与电台的 CAT 串口已连通。</td>
+<td data-label="步骤">4. 建立连接</td>
+<td data-label="说明">手机端：点顶栏 <strong>⏻</strong> 开始连接（见控件 5）；桌面端打开页面后自动连接。状态栏 ●Serial 变绿表示与电台的 CAT 串口已连通。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote class="callout-warn">
 <p>⚠️ 电台硬件电源开关<strong>不在</strong>本界面内——⏻ 只控制浏览器与服务器的 Web 连接，不控制电台电源（V2.13 已撤回电台电源软开关功能）。</p>
 </blockquote>
@@ -217,7 +259,7 @@
 <hr />
 <h2 id="控件速查表编号-名称-功能-操作">2. 控件速查表（编号 → 名称 → 功能 → 操作）</h2>
 <h3 id="顶栏图-1-序号-17">2.1 顶栏（图 1 序号 1–7）</h3>
-<table style="width:100%;" class="ref-table">
+<div class="table-scroll"><table style="width:100%;" class="ref-table">
 <colgroup>
 <col style="width: 14%" />
 <col style="width: 28%" />
@@ -234,51 +276,51 @@
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td>☰ 菜单</td>
-<td>打开左侧抽屉菜单（波段/模式/记忆/设置/退出）</td>
-<td>单击</td>
+<td data-label="#">1</td>
+<td data-label="控件">☰ 菜单</td>
+<td data-label="功能">打开左侧抽屉菜单（波段/模式/记忆/设置/退出）</td>
+<td data-label="操作">单击</td>
 </tr>
 <tr>
-<td>2</td>
-<td>频率显示</td>
-<td>显示当前 VFO 的频率（7 位：MHz.kHz.Hz 十位）</td>
-<td><strong>单击</strong>切换为输入框，直接键入 MHz（如 <code>14.270</code>）或 kHz（如 <code>14270</code>）后回车生效；<code>Esc</code> 取消</td>
+<td data-label="#">2</td>
+<td data-label="控件">频率显示</td>
+<td data-label="功能">显示当前 VFO 的频率（7 位：MHz.kHz.Hz 十位）</td>
+<td data-label="操作"><strong>单击</strong>切换为输入框，直接键入 MHz（如 <code>14.270</code>）或 kHz（如 <code>14270</code>）后回车生效；<code>Esc</code> 取消</td>
 </tr>
 <tr>
-<td>3</td>
-<td>☀ 屏幕常亮</td>
-<td>屏幕唤醒锁（Wake Lock），防止操作中熄屏；浏览器不支持时自动降级为每 30 秒模拟点按的兜底方案</td>
-<td>单击开关；<strong>首次任意触摸页面会自动开启</strong></td>
+<td data-label="#">3</td>
+<td data-label="控件">☀ 屏幕常亮</td>
+<td data-label="功能">屏幕唤醒锁（Wake Lock），防止操作中熄屏；浏览器不支持时自动降级为每 30 秒模拟点按的兜底方案</td>
+<td data-label="操作">单击开关；<strong>首次任意触摸页面会自动开启</strong></td>
 </tr>
 <tr>
-<td>4</td>
-<td>⛶ 全屏</td>
-<td>浏览器全屏/退出全屏（沉浸式操作）</td>
-<td>单击切换</td>
+<td data-label="#">4</td>
+<td data-label="控件">⛶ 全屏</td>
+<td data-label="功能">浏览器全屏/退出全屏（沉浸式操作）</td>
+<td data-label="操作">单击切换</td>
 </tr>
 <tr>
-<td>5</td>
-<td>⏻ 连接开关</td>
-<td>启动 / 停止 Web 客户端连接（4 路 WebSocket：控制/收音频/发音频/频谱）。<strong>不是电台电源开关</strong></td>
-<td>单击：断开时点击开始连接，连接中点击断开并停止自动重连</td>
+<td data-label="#">5</td>
+<td data-label="控件">⏻ 连接开关</td>
+<td data-label="功能">启动 / 停止 Web 客户端连接（4 路 WebSocket：控制/收音频/发音频/频谱）。<strong>不是电台电源开关</strong></td>
+<td data-label="操作">单击：断开时点击开始连接，连接中点击断开并停止自动重连</td>
 </tr>
 <tr>
-<td>6</td>
-<td>VFO-A / VFO-B</td>
-<td>当前活动 VFO 指示（琥珀色高亮 = 活动 VFO）</td>
-<td>只读指示；切换活动 VFO 用序号 31/32 按钮</td>
+<td data-label="#">6</td>
+<td data-label="控件">VFO-A / VFO-B</td>
+<td data-label="功能">当前活动 VFO 指示（琥珀色高亮 = 活动 VFO）</td>
+<td data-label="操作">只读指示；切换活动 VFO 用序号 31/32 按钮</td>
 </tr>
 <tr>
-<td>7</td>
-<td>状态栏</td>
-<td>一行显示：当前波段（如 <code>20m</code>）、模式（如 <code>USB</code>）、收/发状态（<code>RX</code>/<code>TX</code>/<code>TUNE</code>，发射时变红）、串口连接点（绿=已连接）、⚠<code>无声</code>告警（RX 音频持续 20 秒全零，电台 USB 音频可能卡死）、实时码率 <code>↓↑</code>（下行/上行 kbps）、<code>RTT</code> 往返延迟与 <code>J</code> 抖动（ms）</td>
-<td>只读；其中 <code>无声</code> 告警出现时应检查电台 USB 连接或重启电台</td>
+<td data-label="#">7</td>
+<td data-label="控件">状态栏</td>
+<td data-label="功能">一行显示：当前波段（如 <code>20m</code>）、模式（如 <code>USB</code>）、收/发状态（<code>RX</code>/<code>TX</code>/<code>TUNE</code>，发射时变红）、串口连接点（绿=已连接）、⚠<code>无声</code>告警（RX 音频持续 20 秒全零，电台 USB 音频可能卡死）、实时码率 <code>↓↑</code>（下行/上行 kbps）、<code>RTT</code> 往返延迟与 <code>J</code> 抖动（ms）</td>
+<td data-label="操作">只读；其中 <code>无声</code> 告警出现时应检查电台 USB 连接或重启电台</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="频谱区序号-810">2.2 频谱区（序号 8–10）</h3>
-<table style="width:100%;" class="ref-table">
+<div class="table-scroll"><table style="width:100%;" class="ref-table">
 <colgroup>
 <col style="width: 14%" />
 <col style="width: 28%" />
@@ -295,30 +337,30 @@
 </thead>
 <tbody>
 <tr>
-<td>8</td>
-<td>FFT 频谱折线</td>
-<td>实时幅度-频率折线（青绿色），叠加频率刻度</td>
-<td><strong>单击</strong>：把当前 VFO 直接 QSY 到点击位置对应的频率（位移 ≤8px 才算点击，滑动不触发）</td>
+<td data-label="#">8</td>
+<td data-label="控件">FFT 频谱折线</td>
+<td data-label="功能">实时幅度-频率折线（青绿色），叠加频率刻度</td>
+<td data-label="操作"><strong>单击</strong>：把当前 VFO 直接 QSY 到点击位置对应的频率（位移 ≤8px 才算点击，滑动不触发）</td>
 </tr>
 <tr>
-<td>9</td>
-<td>瀑布图</td>
-<td>频谱随时间滚动的热力图（颜色主题可在菜单调）</td>
-<td>同上，单击跳频；发射（TX/TUNE）期间瀑布暂停并显示「频谱暂停」</td>
+<td data-label="#">9</td>
+<td data-label="控件">瀑布图</td>
+<td data-label="功能">频谱随时间滚动的热力图（颜色主题可在菜单调）</td>
+<td data-label="操作">同上，单击跳频；发射（TX/TUNE）期间瀑布暂停并显示「频谱暂停」</td>
 </tr>
 <tr>
-<td>10</td>
-<td>频率刻度</td>
-<td>以当前 VFO 为中心的频率标尺（跨度由菜单 SPAN 决定）</td>
-<td>只读</td>
+<td data-label="#">10</td>
+<td data-label="控件">频率刻度</td>
+<td data-label="功能">以当前 VFO 为中心的频率标尺（跨度由菜单 SPAN 决定）</td>
+<td data-label="操作">只读</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote class="callout-info">
 <p>点击 8/9 实现「指哪打哪」跳频；按住拖动则是页面滚动，不会误触发。</p>
 </blockquote>
 <h3 id="仪表区序号-1114">2.3 仪表区（序号 11–14）</h3>
-<table style="width:100%;" class="ref-table">
+<div class="table-scroll"><table style="width:100%;" class="ref-table">
 <colgroup>
 <col style="width: 14%" />
 <col style="width: 28%" />
@@ -335,33 +377,33 @@
 </thead>
 <tbody>
 <tr>
-<td>11</td>
-<td>S 表</td>
-<td>信号强度表：S1–S9+60 渐变刻度 + 数值（<code>S0</code> 起）+ 相对电平（<code>S9 = 0 dB</code> 参考）</td>
-<td>只读（CAT <code>SM0</code> 或频谱帧数据）</td>
+<td data-label="#">11</td>
+<td data-label="控件">S 表</td>
+<td data-label="功能">信号强度表：S1–S9+60 渐变刻度 + 数值（<code>S0</code> 起）+ 相对电平（<code>S9 = 0 dB</code> 参考）</td>
+<td data-label="操作">只读（CAT <code>SM0</code> 或频谱帧数据）</td>
 </tr>
 <tr>
-<td>12</td>
-<td>PWR / ALC 表</td>
-<td>发射功率（W）与 ALC 电平横向条</td>
-<td>只读（CAT <code>RM</code>，0–255 原始值经分段线性标定）</td>
+<td data-label="#">12</td>
+<td data-label="控件">PWR / ALC 表</td>
+<td data-label="功能">发射功率（W）与 ALC 电平横向条</td>
+<td data-label="操作">只读（CAT <code>RM</code>，0–255 原始值经分段线性标定）</td>
 </tr>
 <tr>
-<td>13</td>
-<td>SWR / Id / Vd 表</td>
-<td>驻波比（SWR）、末级电流（A）、供电电压（V）</td>
-<td>只读；Id/Vd 仅在 TX 时有效，TX→RX 会清零</td>
+<td data-label="#">13</td>
+<td data-label="控件">SWR / Id / Vd 表</td>
+<td data-label="功能">驻波比（SWR）、末级电流（A）、供电电压（V）</td>
+<td data-label="操作">只读；Id/Vd 仅在 TX 时有效，TX→RX 会清零</td>
 </tr>
 <tr>
-<td>14</td>
-<td>ATR 行（可选）</td>
-<td>外接 ATR1000 网络天调的功率/SWR/LC 显示 + TUNE 调谐按钮</td>
-<td>仅当服务端启用了 <code>FT710_ATR1000_HOST</code> 且天调在线时显示；否则整行隐藏。TUNE 按钮点击触发服务端调谐辅助（SWR≤1.6 自动跳过，成功后记忆 LC 值）</td>
+<td data-label="#">14</td>
+<td data-label="控件">ATR 行（可选）</td>
+<td data-label="功能">外接 ATR1000 网络天调的功率/SWR/LC 显示 + TUNE 调谐按钮</td>
+<td data-label="操作">仅当服务端启用了 <code>FT710_ATR1000_HOST</code> 且天调在线时显示；否则整行隐藏。TUNE 按钮点击触发服务端调谐辅助（SWR≤1.6 自动跳过，成功后记忆 LC 值）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="快捷控制区序号-1519">2.4 快捷控制区（序号 15–19）</h3>
-<table style="width:100%;" class="ref-table">
+<div class="table-scroll"><table style="width:100%;" class="ref-table">
 <colgroup>
 <col style="width: 14%" />
 <col style="width: 28%" />
@@ -378,39 +420,39 @@
 </thead>
 <tbody>
 <tr>
-<td>15</td>
-<td>模式按钮（如 <code>USB</code>）</td>
-<td>按顺序循环切换模式：LSB → USB → CW-U → AM → FM → RTTY-L → DATA-L</td>
-<td>单击循环；需要精确选择时用菜单 → Mode Selection（序号 40）</td>
+<td data-label="#">15</td>
+<td data-label="控件">模式按钮（如 <code>USB</code>）</td>
+<td data-label="功能">按顺序循环切换模式：LSB → USB → CW-U → AM → FM → RTTY-L → DATA-L</td>
+<td data-label="操作">单击循环；需要精确选择时用菜单 → Mode Selection（序号 40）</td>
 </tr>
 <tr>
-<td>16</td>
-<td>波段按钮（如 <code>20m</code>）</td>
-<td>循环切换业余波段：160m/80m/60m/40m/30m/20m/17m/15m/12m/10m/6m/4m；切换后频率跳到该波段默认频率并自动选 VFO-A</td>
-<td>单击循环；菜单 → Band Selection（序号 39）可精确选</td>
+<td data-label="#">16</td>
+<td data-label="控件">波段按钮（如 <code>20m</code>）</td>
+<td data-label="功能">循环切换业余波段：160m/80m/60m/40m/30m/20m/17m/15m/12m/10m/6m/4m；切换后频率跳到该波段默认频率并自动选 VFO-A</td>
+<td data-label="操作">单击循环；菜单 → Band Selection（序号 39）可精确选</td>
 </tr>
 <tr>
-<td>17</td>
-<td>滤波按钮（如 <code>2.4k</code>）</td>
-<td>循环切换当前模式的滤波宽度（SSB：9/13/17/20/23 档；其他模式各有对应表）。服务端设置后读回电台实际索引并回显</td>
-<td>单击循环</td>
+<td data-label="#">17</td>
+<td data-label="控件">滤波按钮（如 <code>2.4k</code>）</td>
+<td data-label="功能">循环切换当前模式的滤波宽度（SSB：9/13/17/20/23 档；其他模式各有对应表）。服务端设置后读回电台实际索引并回显</td>
+<td data-label="操作">单击循环</td>
 </tr>
 <tr>
-<td>18</td>
-<td>ATT 衰减</td>
-<td>射频衰减器 4 档循环：0 → 1 → 2 → 3（对应电台 <code>RA</code> 命令 0–3）</td>
-<td>单击循环</td>
+<td data-label="#">18</td>
+<td data-label="控件">ATT 衰减</td>
+<td data-label="功能">射频衰减器 4 档循环：0 → 1 → 2 → 3（对应电台 <code>RA</code> 命令 0–3）</td>
+<td data-label="操作">单击循环</td>
 </tr>
 <tr>
-<td>19</td>
-<td>PRE 前置放大</td>
-<td>前置放大器 3 档循环：0（关）→ 1 → 2（对应 <code>PA</code> 命令）</td>
-<td>单击循环</td>
+<td data-label="#">19</td>
+<td data-label="控件">PRE 前置放大</td>
+<td data-label="功能">前置放大器 3 档循环：0（关）→ 1 → 2（对应 <code>PA</code> 命令）</td>
+<td data-label="操作">单击循环</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="dsp-开关区序号-2024">2.5 DSP 开关区（序号 20–24）</h3>
-<table style="width:100%;" class="ref-table">
+<div class="table-scroll"><table style="width:100%;" class="ref-table">
 <colgroup>
 <col style="width: 14%" />
 <col style="width: 28%" />
@@ -427,42 +469,42 @@
 </thead>
 <tbody>
 <tr>
-<td>20</td>
-<td>NR</td>
-<td>数字降噪（DNR，电台硬件 DSP）开关</td>
-<td>单击开/关，开启时按钮琥珀色高亮</td>
+<td data-label="#">20</td>
+<td data-label="控件">NR</td>
+<td data-label="功能">数字降噪（DNR，电台硬件 DSP）开关</td>
+<td data-label="操作">单击开/关，开启时按钮琥珀色高亮</td>
 </tr>
 <tr>
-<td>21</td>
-<td>NB</td>
-<td>噪声抑制（DBF 类脉冲抑制）开关</td>
-<td>单击开/关</td>
+<td data-label="#">21</td>
+<td data-label="控件">NB</td>
+<td data-label="功能">噪声抑制（DBF 类脉冲抑制）开关</td>
+<td data-label="操作">单击开/关</td>
 </tr>
 <tr>
-<td>22</td>
-<td>AN</td>
-<td>自动陷波（Auto Notch）开关</td>
-<td>单击开/关</td>
+<td data-label="#">22</td>
+<td data-label="控件">AN</td>
+<td data-label="功能">自动陷波（Auto Notch）开关</td>
+<td data-label="操作">单击开/关</td>
 </tr>
 <tr>
-<td>23</td>
-<td>COMP</td>
-<td>语音压缩器开关（CAT <code>PR00</code>/<code>PR01</code>）</td>
-<td>单击开/关</td>
+<td data-label="#">23</td>
+<td data-label="控件">COMP</td>
+<td data-label="功能">语音压缩器开关（CAT <code>PR00</code>/<code>PR01</code>）</td>
+<td data-label="操作">单击开/关</td>
 </tr>
 <tr>
-<td>24</td>
-<td>ATU</td>
-<td>内置天调开关（<code>AC000</code>/<code>AC001</code>）</td>
-<td>单击开/关</td>
+<td data-label="#">24</td>
+<td data-label="控件">ATU</td>
+<td data-label="功能">内置天调开关（<code>AC000</code>/<code>AC001</code>）</td>
+<td data-label="操作">单击开/关</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote class="callout-info">
 <p>NR/NB 的<strong>强度</strong>滑杆（NR Level 1–15、NB Level 0–10）保留在 DOM 中但默认隐藏（移动端空间不足）；如需调节可在浏览器开发者工具中显示或留待后续版本。</p>
 </blockquote>
 <h3 id="音量滑杆序号-25">2.6 音量滑杆（序号 25）</h3>
-<table style="width:100%;" class="ref-table">
+<div class="table-scroll"><table style="width:100%;" class="ref-table">
 <colgroup>
 <col style="width: 14%" />
 <col style="width: 28%" />
@@ -479,18 +521,18 @@
 </thead>
 <tbody>
 <tr>
-<td>25</td>
-<td>🔊 Vol</td>
-<td><strong>浏览器端</strong> RX 播放音量（0–255，带 10 倍增益补偿电台 USB 音频偏小的问题）。注意它<strong>不是</strong>电台 CAT 的 AF 增益——两者刻意解耦，轮询不会覆盖你的设置</td>
-<td>拖动实时生效，松手保持；值存入 Cookie（<code>ft710_afVol</code>）。发射（TX/TUNE）期间接收增益自动静音（消自监听回音），松 PTT 后恢复</td>
+<td data-label="#">25</td>
+<td data-label="控件">🔊 Vol</td>
+<td data-label="功能"><strong>浏览器端</strong> RX 播放音量（0–255，带 10 倍增益补偿电台 USB 音频偏小的问题）。注意它<strong>不是</strong>电台 CAT 的 AF 增益——两者刻意解耦，轮询不会覆盖你的设置</td>
+<td data-label="操作">拖动实时生效，松手保持；值存入 Cookie（<code>ft710_afVol</code>）。发射（TX/TUNE）期间接收增益自动静音（消自监听回音），松 PTT 后恢复</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote class="callout-info">
 <p>电台侧的 AF 增益（AF Gain）不受本滑杆控制；需要调电台面板音量时请用实体旋钮。</p>
 </blockquote>
 <h3 id="调谐区序号-2630">2.7 调谐区（序号 26–30）</h3>
-<table style="width:100%;" class="ref-table">
+<div class="table-scroll"><table style="width:100%;" class="ref-table">
 <colgroup>
 <col style="width: 14%" />
 <col style="width: 28%" />
@@ -507,42 +549,42 @@
 </thead>
 <tbody>
 <tr>
-<td>26</td>
-<td>◀◀</td>
-<td>频率下移 <strong>5×当前步进</strong>（快退）</td>
-<td>单击</td>
+<td data-label="#">26</td>
+<td data-label="控件">◀◀</td>
+<td data-label="功能">频率下移 <strong>5×当前步进</strong>（快退）</td>
+<td data-label="操作">单击</td>
 </tr>
 <tr>
-<td>27</td>
-<td>◀</td>
-<td>频率下移 <strong>1×当前步进</strong></td>
-<td>单击</td>
+<td data-label="#">27</td>
+<td data-label="控件">◀</td>
+<td data-label="功能">频率下移 <strong>1×当前步进</strong></td>
+<td data-label="操作">单击</td>
 </tr>
 <tr>
-<td>28</td>
-<td>步进按钮（<code>1kHz</code>）</td>
-<td>循环切换调谐步进：10Hz → 100Hz → 1kHz → 5kHz → 10kHz → 25kHz，按钮文本实时显示</td>
-<td>单击</td>
+<td data-label="#">28</td>
+<td data-label="控件">步进按钮（<code>1kHz</code>）</td>
+<td data-label="功能">循环切换调谐步进：10Hz → 100Hz → 1kHz → 5kHz → 10kHz → 25kHz，按钮文本实时显示</td>
+<td data-label="操作">单击</td>
 </tr>
 <tr>
-<td>29</td>
-<td>▶</td>
-<td>频率上移 <strong>1×当前步进</strong></td>
-<td>单击</td>
+<td data-label="#">29</td>
+<td data-label="控件">▶</td>
+<td data-label="功能">频率上移 <strong>1×当前步进</strong></td>
+<td data-label="操作">单击</td>
 </tr>
 <tr>
-<td>30</td>
-<td>▶▶</td>
-<td>频率上移 <strong>5×当前步进</strong>（快进）</td>
-<td>单击</td>
+<td data-label="#">30</td>
+<td data-label="控件">▶▶</td>
+<td data-label="功能">频率上移 <strong>5×当前步进</strong>（快进）</td>
+<td data-label="操作">单击</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote class="callout-info">
 <p>调谐作用于<strong>活动 VFO</strong>（VFO-A 或 VFO-B，见序号 31/32）。</p>
 </blockquote>
 <h3 id="vfo-区序号-3134">2.8 VFO 区（序号 31–34）</h3>
-<table style="width:100%;" class="ref-table">
+<div class="table-scroll"><table style="width:100%;" class="ref-table">
 <colgroup>
 <col style="width: 14%" />
 <col style="width: 28%" />
@@ -559,33 +601,33 @@
 </thead>
 <tbody>
 <tr>
-<td>31</td>
-<td>VFO-A</td>
-<td>选 VFO-A 为活动 VFO（频率显示/调谐/PTT 均以它为准）</td>
-<td>单击（已是活动态时忽略）</td>
+<td data-label="#">31</td>
+<td data-label="控件">VFO-A</td>
+<td data-label="功能">选 VFO-A 为活动 VFO（频率显示/调谐/PTT 均以它为准）</td>
+<td data-label="操作">单击（已是活动态时忽略）</td>
 </tr>
 <tr>
-<td>32</td>
-<td>VFO-B</td>
-<td>选 VFO-B 为活动 VFO</td>
-<td>单击</td>
+<td data-label="#">32</td>
+<td data-label="控件">VFO-B</td>
+<td data-label="功能">选 VFO-B 为活动 VFO</td>
+<td data-label="操作">单击</td>
 </tr>
 <tr>
-<td>33</td>
-<td>A=B</td>
-<td>把 VFO-B 的频率复制到 VFO-A（电台 <code>A=B</code> 语义：A 变 B）</td>
-<td>单击</td>
+<td data-label="#">33</td>
+<td data-label="控件">A=B</td>
+<td data-label="功能">把 VFO-B 的频率复制到 VFO-A（电台 <code>A=B</code> 语义：A 变 B）</td>
+<td data-label="操作">单击</td>
 </tr>
 <tr>
-<td>34</td>
-<td>SPLIT</td>
-<td>收发异频（Split）开关：发射用 VFO-A、接收用 VFO-B（或反之，依电台设定）</td>
-<td>单击开/关，开启时按钮高亮</td>
+<td data-label="#">34</td>
+<td data-label="控件">SPLIT</td>
+<td data-label="功能">收发异频（Split）开关：发射用 VFO-A、接收用 VFO-B（或反之，依电台设定）</td>
+<td data-label="操作">单击开/关，开启时按钮高亮</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="记忆频道序号-35">2.9 记忆频道（序号 35）</h3>
-<table style="width:100%;" class="ref-table">
+<div class="table-scroll"><table style="width:100%;" class="ref-table">
 <colgroup>
 <col style="width: 14%" />
 <col style="width: 28%" />
@@ -602,18 +644,18 @@
 </thead>
 <tbody>
 <tr>
-<td>35</td>
-<td>M1–M6</td>
-<td>6 个记忆槽，每格显示编号 + 频率（MHz）</td>
-<td><strong>单击</strong>：调出该频道（频率+模式，写入当前活动 VFO）；<strong>长按 0.8 秒</strong>：把当前活动 VFO 的频率+模式保存到该槽（带震动反馈），同时写入服务端 <code>mem_channels.json</code> 与本机 Cookie</td>
+<td data-label="#">35</td>
+<td data-label="控件">M1–M6</td>
+<td data-label="功能">6 个记忆槽，每格显示编号 + 频率（MHz）</td>
+<td data-label="操作"><strong>单击</strong>：调出该频道（频率+模式，写入当前活动 VFO）；<strong>长按 0.8 秒</strong>：把当前活动 VFO 的频率+模式保存到该槽（带震动反馈），同时写入服务端 <code>mem_channels.json</code> 与本机 Cookie</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote class="callout-info">
 <p>频道编辑/清空：菜单 → Memory Manager（序号 41）里对每个槽点 <strong>Clear</strong> 清空。频道数据由服务端持久化，换浏览器也能读到（Cookie 只做首屏快速回显）。</p>
 </blockquote>
 <h3 id="底部-ptt-区序号-3638">2.10 底部 PTT 区（序号 36–38）</h3>
-<table style="width:100%;" class="ref-table">
+<div class="table-scroll"><table style="width:100%;" class="ref-table">
 <colgroup>
 <col style="width: 14%" />
 <col style="width: 28%" />
@@ -630,30 +672,30 @@
 </thead>
 <tbody>
 <tr>
-<td>36</td>
-<td>PTT</td>
-<td>按下发射（载波 + 语音），松开停止</td>
-<td><strong>按住发射、松开停止</strong>（触摸按住/鼠标按住均可）；发射期间按钮变红。内置三重保险：①500ms 客户端看门狗（卡死自动松开发射）②页面关闭/断线的死手开关（服务端强制 <code>TX0</code>）③发射期间滑出页面也会自动释放</td>
+<td data-label="#">36</td>
+<td data-label="控件">PTT</td>
+<td data-label="功能">按下发射（载波 + 语音），松开停止</td>
+<td data-label="操作"><strong>按住发射、松开停止</strong>（触摸按住/鼠标按住均可）；发射期间按钮变红。内置三重保险：①500ms 客户端看门狗（卡死自动松开发射）②页面关闭/断线的死手开关（服务端强制 <code>TX0</code>）③发射期间滑出页面也会自动释放</td>
 </tr>
 <tr>
-<td>37</td>
-<td>TUNE</td>
-<td>发射调谐载波（用于天调/驻波调整），仅按住期间发射</td>
-<td><strong>长按</strong>：按住出载波，松开即停（无自锁，防止误触长发射）。发射期间频谱暂停显示</td>
+<td data-label="#">37</td>
+<td data-label="控件">TUNE</td>
+<td data-label="功能">发射调谐载波（用于天调/驻波调整），仅按住期间发射</td>
+<td data-label="操作"><strong>长按</strong>：按住出载波，松开即停（无自锁，防止误触长发射）。发射期间频谱暂停显示</td>
 </tr>
 <tr>
-<td>38</td>
-<td>REC</td>
-<td>把 <strong>RX 接收到的音频</strong>录成 MP3 文件（128 kbps，48 kHz 单声道）</td>
-<td>单击开始/再单击停止；停止时浏览器自动下载 <code>.mp3</code>。首次点击会现场加载约 500KB 的 MP3 编码器（<code>lame.js</code>），加载失败会提示「MP3 编码器加载失败」</td>
+<td data-label="#">38</td>
+<td data-label="控件">REC</td>
+<td data-label="功能">把 <strong>RX 接收到的音频</strong>录成 MP3 文件（128 kbps，48 kHz 单声道）</td>
+<td data-label="操作">单击开始/再单击停止；停止时浏览器自动下载 <code>.mp3</code>。首次点击会现场加载约 500KB 的 MP3 编码器（<code>lame.js</code>），加载失败会提示「MP3 编码器加载失败」</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote class="callout-info">
 <p>PTT 键盘快捷键：桌面端按 <strong>空格键</strong> 等效于按住/松开 PTT（详见第 4 节）。</p>
 </blockquote>
 <h3 id="抽屉菜单图-2-序号-3951">2.11 抽屉菜单（图 2 序号 39–51）</h3>
-<table style="width:100%;" class="ref-table">
+<div class="table-scroll"><table style="width:100%;" class="ref-table">
 <colgroup>
 <col style="width: 14%" />
 <col style="width: 28%" />
@@ -670,91 +712,91 @@
 </thead>
 <tbody>
 <tr>
-<td>39</td>
-<td>Band Selection</td>
-<td>弹窗列出全部 12 个波段（含频率范围），精确选段</td>
-<td>单击波段项；选中后跳到该波段默认频率</td>
+<td data-label="#">39</td>
+<td data-label="控件">Band Selection</td>
+<td data-label="功能">弹窗列出全部 12 个波段（含频率范围），精确选段</td>
+<td data-label="操作">单击波段项；选中后跳到该波段默认频率</td>
 </tr>
 <tr>
-<td>40</td>
-<td>Mode Selection</td>
-<td>弹窗列出 7 种模式精确选择</td>
-<td>单击模式项</td>
+<td data-label="#">40</td>
+<td data-label="控件">Mode Selection</td>
+<td data-label="功能">弹窗列出 7 种模式精确选择</td>
+<td data-label="操作">单击模式项</td>
 </tr>
 <tr>
-<td>41</td>
-<td>Memory Manager</td>
-<td>弹窗列出 M1–M6 的当前内容，可逐个 <strong>Clear</strong> 清空</td>
-<td>单击 Clear / Close</td>
+<td data-label="#">41</td>
+<td data-label="控件">Memory Manager</td>
+<td data-label="功能">弹窗列出 M1–M6 的当前内容，可逐个 <strong>Clear</strong> 清空</td>
+<td data-label="操作">单击 Clear / Close</td>
 </tr>
 <tr>
-<td>42</td>
-<td>Advanced Settings</td>
-<td>平滑滚动回 DSP 控制面板区（快捷定位）</td>
-<td>单击</td>
+<td data-label="#">42</td>
+<td data-label="控件">Advanced Settings</td>
+<td data-label="功能">平滑滚动回 DSP 控制面板区（快捷定位）</td>
+<td data-label="操作">单击</td>
 </tr>
 <tr>
-<td>43</td>
-<td>Logout</td>
-<td>退出登录：调 <code>/api/auth/logout</code> 作废会话并跳回登录页</td>
-<td>单击</td>
+<td data-label="#">43</td>
+<td data-label="控件">Logout</td>
+<td data-label="功能">退出登录：调 <code>/api/auth/logout</code> 作废会话并跳回登录页</td>
+<td data-label="操作">单击</td>
 </tr>
 <tr>
-<td>44</td>
-<td>SPAN 下拉</td>
-<td>频谱显示跨度：10k/20k/50k/100k/200k/500k/1M（Hz），即瀑布图横轴宽度</td>
-<td>选择后立即下发电台（<code>scope_span</code>）并重绘频谱</td>
+<td data-label="#">44</td>
+<td data-label="控件">SPAN 下拉</td>
+<td data-label="功能">频谱显示跨度：10k/20k/50k/100k/200k/500k/1M（Hz），即瀑布图横轴宽度</td>
+<td data-label="操作">选择后立即下发电台（<code>scope_span</code>）并重绘频谱</td>
 </tr>
 <tr>
-<td>45</td>
-<td>SPD 下拉</td>
-<td>频谱刷新速度档 1–5（电台 <code>EX</code> scope speed）</td>
-<td>选择后立即下发</td>
+<td data-label="#">45</td>
+<td data-label="控件">SPD 下拉</td>
+<td data-label="功能">频谱刷新速度档 1–5（电台 <code>EX</code> scope speed）</td>
+<td data-label="操作">选择后立即下发</td>
 </tr>
 <tr>
-<td>46</td>
-<td>Color 下拉</td>
-<td>瀑布图配色主题：Jet / Hot / Cold / Thermal / Night / Gray</td>
-<td>选择后本地生效并存入 Cookie（<code>scopeTheme</code>）</td>
+<td data-label="#">46</td>
+<td data-label="控件">Color 下拉</td>
+<td data-label="功能">瀑布图配色主题：Jet / Hot / Cold / Thermal / Night / Gray</td>
+<td data-label="操作">选择后本地生效并存入 Cookie（<code>scopeTheme</code>）</td>
 </tr>
 <tr>
-<td>47</td>
-<td>Floor 滑杆</td>
-<td>瀑布图噪声底限（0–200）：低于该值显示为背景色，值越高背景越黑、弱信号越不可见</td>
-<td>拖动实时预览，松手存 Cookie</td>
+<td data-label="#">47</td>
+<td data-label="控件">Floor 滑杆</td>
+<td data-label="功能">瀑布图噪声底限（0–200）：低于该值显示为背景色，值越高背景越黑、弱信号越不可见</td>
+<td data-label="操作">拖动实时预览，松手存 Cookie</td>
 </tr>
 <tr>
-<td>48</td>
-<td>Ceil 滑杆</td>
-<td>瀑布图信号上限（50–255）：决定满刻度对应的信号强度，值越低强信号越早饱和变色</td>
-<td>拖动实时预览，松手存 Cookie</td>
+<td data-label="#">48</td>
+<td data-label="控件">Ceil 滑杆</td>
+<td data-label="功能">瀑布图信号上限（50–255）：决定满刻度对应的信号强度，值越低强信号越早饱和变色</td>
+<td data-label="操作">拖动实时预览，松手存 Cookie</td>
 </tr>
 <tr>
-<td>49</td>
-<td>RF Gain 滑杆</td>
-<td>电台射频增益（CAT <code>RG</code> 0–255 映射为 0–100%）：调低可防强信号过载削波</td>
-<td>拖动实时显示，<strong>松手生效</strong>下发电台</td>
+<td data-label="#">49</td>
+<td data-label="控件">RF Gain 滑杆</td>
+<td data-label="功能">电台射频增益（CAT <code>RG</code> 0–255 映射为 0–100%）：调低可防强信号过载削波</td>
+<td data-label="操作">拖动实时显示，<strong>松手生效</strong>下发电台</td>
 </tr>
 <tr>
-<td>50</td>
-<td>Mic 滑杆</td>
-<td>电台侧麦克风增益（CAT <code>MIC</code>/<code>MG</code>，0–100）：控制 TX 语音进入电台的输入电平</td>
-<td>松手生效并写入 Cookie；每次重连后若与电台实际值不同会自动回推</td>
+<td data-label="#">50</td>
+<td data-label="控件">Mic 滑杆</td>
+<td data-label="功能">电台侧麦克风增益（CAT <code>MIC</code>/<code>MG</code>，0–100）：控制 TX 语音进入电台的输入电平</td>
+<td data-label="操作">松手生效并写入 Cookie；每次重连后若与电台实际值不同会自动回推</td>
 </tr>
 <tr>
-<td>51</td>
-<td>🎙 Vol 滑杆</td>
-<td><strong>浏览器端</strong>麦克风软件增益（0–200 → 线性 0–2×，100 = 原声）：在采集后、编码前放大，与电台侧 Mic 相互独立</td>
-<td>拖动实时生效（作用于麦克风 GainNode），值存 Cookie</td>
+<td data-label="#">51</td>
+<td data-label="控件">🎙 Vol 滑杆</td>
+<td data-label="功能"><strong>浏览器端</strong>麦克风软件增益（0–200 → 线性 0–2×，100 = 原声）：在采集后、编码前放大，与电台侧 Mic 相互独立</td>
+<td data-label="操作">拖动实时生效（作用于麦克风 GainNode），值存 Cookie</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote class="callout-info">
 <p>菜单底部显示版本号 <code>FT-710 v1.0</code>（前端资源版本，非电台固件版本）。</p>
 </blockquote>
 <hr />
 <h2 id="键盘快捷键桌面端">3. 键盘快捷键（桌面端）</h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>按键</th>
@@ -763,27 +805,27 @@
 </thead>
 <tbody>
 <tr>
-<td>空格（Space）</td>
-<td>按下 = 发射（PTT 开始），松开 = 停止发射</td>
+<td data-label="按键">空格（Space）</td>
+<td data-label="功能">按下 = 发射（PTT 开始），松开 = 停止发射</td>
 </tr>
 <tr>
-<td>← / →</td>
-<td>频率下移 / 上移 1×当前步进</td>
+<td data-label="按键">← / →</td>
+<td data-label="功能">频率下移 / 上移 1×当前步进</td>
 </tr>
 <tr>
-<td>↑ / ↓</td>
-<td>频率上移 / 下移 5×当前步进（快调）</td>
+<td data-label="按键">↑ / ↓</td>
+<td data-label="功能">频率上移 / 下移 5×当前步进（快调）</td>
 </tr>
 <tr>
-<td>回车（在频率输入框内）</td>
-<td>提交输入的频率</td>
+<td data-label="按键">回车（在频率输入框内）</td>
+<td data-label="功能">提交输入的频率</td>
 </tr>
 <tr>
-<td>Esc（在频率输入框内）</td>
-<td>取消编辑</td>
+<td data-label="按键">Esc（在频率输入框内）</td>
+<td data-label="功能">取消编辑</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote class="callout-info">
 <p>安全细节：键盘事件忽略长按自动重复（<code>e.repeat</code>），也不在输入框内触发 PTT/调谐，避免打字时误发射。</p>
 </blockquote>
@@ -799,7 +841,7 @@
 </ol>
 <hr />
 <h2 id="常见问题faq">5. 常见问题（FAQ）</h2>
-<table>
+<div class="table-scroll"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -812,38 +854,38 @@
 </thead>
 <tbody>
 <tr>
-<td>页面打开一直停在登录页</td>
-<td>检查密码；若提示 429，等 5 分钟限流窗口结束。</td>
+<td data-label="问题">页面打开一直停在登录页</td>
+<td data-label="解答">检查密码；若提示 429，等 5 分钟限流窗口结束。</td>
 </tr>
 <tr>
-<td>状态栏 ●Serial 是红色/灰点</td>
-<td>CAT 串口未连通：检查 USB 线、串口号（<code>FT710_SERIAL_PORT</code>）、电台是否开机。</td>
+<td data-label="问题">状态栏 ●Serial 是红色/灰点</td>
+<td data-label="解答">CAT 串口未连通：检查 USB 线、串口号（<code>FT710_SERIAL_PORT</code>）、电台是否开机。</td>
 </tr>
 <tr>
-<td>点击 ⏻ 后没声音</td>
-<td>检查浏览器麦克风/扬声器权限（HTTPS 下才允许）；确认电脑选择了电台的 USB 音频设备。</td>
+<td data-label="问题">点击 ⏻ 后没声音</td>
+<td data-label="解答">检查浏览器麦克风/扬声器权限（HTTPS 下才允许）；确认电脑选择了电台的 USB 音频设备。</td>
 </tr>
 <tr>
-<td>瀑布图不动</td>
-<td>发射期间属正常；接收时不动请检查 FT4222 驱动与 <code>FT710_FTDI_LIB_DIR</code> 配置，或查看是否触发「无声」告警。</td>
+<td data-label="问题">瀑布图不动</td>
+<td data-label="解答">发射期间属正常；接收时不动请检查 FT4222 驱动与 <code>FT710_FTDI_LIB_DIR</code> 配置，或查看是否触发「无声」告警。</td>
 </tr>
 <tr>
-<td>记忆频道丢了</td>
-<td>服务端文件是 <code>mem_channels.json</code>（随服务保存）；浏览器本地 Cookie 只作首屏回显。</td>
+<td data-label="问题">记忆频道丢了</td>
+<td data-label="解答">服务端文件是 <code>mem_channels.json</code>（随服务保存）；浏览器本地 Cookie 只作首屏回显。</td>
 </tr>
 <tr>
-<td>录音文件在哪</td>
-<td>点 REC 开始、再点 REC 停止后浏览器自动下载生成的 <code>.mp3</code>。</td>
+<td data-label="问题">录音文件在哪</td>
+<td data-label="解答">点 REC 开始、再点 REC 停止后浏览器自动下载生成的 <code>.mp3</code>。</td>
 </tr>
 <tr>
-<td>发射时听到自己声音</td>
-<td>这是自监听回音，正常；接收音量在 TX 期间自动静音，松 PTT 后恢复。</td>
+<td data-label="问题">发射时听到自己声音</td>
+<td data-label="解答">这是自监听回音，正常；接收音量在 TX 期间自动静音，松 PTT 后恢复。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <h2 id="附界面元素与后台命令对照供高级用户排障">附：界面元素与后台命令对照（供高级用户/排障）</h2>
-<table>
+<div class="table-scroll"><table>
 <colgroup>
 <col style="width: 41%" />
 <col style="width: 58%" />
@@ -856,67 +898,67 @@
 </thead>
 <tbody>
 <tr>
-<td>模式按钮</td>
-<td><code>MD</code> / <code>MD0</code>（模式查询与设置）</td>
+<td data-label="界面元素">模式按钮</td>
+<td data-label="后台命令/通道"><code>MD</code> / <code>MD0</code>（模式查询与设置）</td>
 </tr>
 <tr>
-<td>波段按钮</td>
-<td><code>BS</code>（波段选择，服务端 <code>band</code> 命令）</td>
+<td data-label="界面元素">波段按钮</td>
+<td data-label="后台命令/通道"><code>BS</code>（波段选择，服务端 <code>band</code> 命令）</td>
 </tr>
 <tr>
-<td>滤波按钮</td>
-<td><code>SH</code> / <code>SH0</code>（滤波宽度，读回实际索引）</td>
+<td data-label="界面元素">滤波按钮</td>
+<td data-label="后台命令/通道"><code>SH</code> / <code>SH0</code>（滤波宽度，读回实际索引）</td>
 </tr>
 <tr>
-<td>ATT / PRE</td>
-<td><code>RA0</code>–<code>RA3</code> / <code>PA0</code>–<code>PA2</code></td>
+<td data-label="界面元素">ATT / PRE</td>
+<td data-label="后台命令/通道"><code>RA0</code>–<code>RA3</code> / <code>PA0</code>–<code>PA2</code></td>
 </tr>
 <tr>
-<td>NR / NB / AN / COMP</td>
-<td><code>NR1/0</code>、<code>NB1/0</code>、<code>AN1/0</code>、<code>PR01/PR00</code></td>
+<td data-label="界面元素">NR / NB / AN / COMP</td>
+<td data-label="后台命令/通道"><code>NR1/0</code>、<code>NB1/0</code>、<code>AN1/0</code>、<code>PR01/PR00</code></td>
 </tr>
 <tr>
-<td>ATU</td>
-<td><code>AC001</code>（开）/ <code>AC000</code>（关）；调谐 <code>TX2</code>+<code>AC003</code></td>
+<td data-label="界面元素">ATU</td>
+<td data-label="后台命令/通道"><code>AC001</code>（开）/ <code>AC000</code>（关）；调谐 <code>TX2</code>+<code>AC003</code></td>
 </tr>
 <tr>
-<td>RF Gain</td>
-<td><code>RG</code>（0–255）</td>
+<td data-label="界面元素">RF Gain</td>
+<td data-label="后台命令/通道"><code>RG</code>（0–255）</td>
 </tr>
 <tr>
-<td>Mic</td>
-<td><code>MIC</code>/<code>MG</code>（0–100，电台侧）</td>
+<td data-label="界面元素">Mic</td>
+<td data-label="后台命令/通道"><code>MIC</code>/<code>MG</code>（0–100，电台侧）</td>
 </tr>
 <tr>
-<td>频率显示/调谐</td>
-<td><code>FA</code> / <code>FB</code> / <code>VS</code>（活动 VFO 跟踪）</td>
+<td data-label="界面元素">频率显示/调谐</td>
+<td data-label="后台命令/通道"><code>FA</code> / <code>FB</code> / <code>VS</code>（活动 VFO 跟踪）</td>
 </tr>
 <tr>
-<td>S 表</td>
-<td><code>SM0</code>（+ 频谱帧 S 值）</td>
+<td data-label="界面元素">S 表</td>
+<td data-label="后台命令/通道"><code>SM0</code>（+ 频谱帧 S 值）</td>
 </tr>
 <tr>
-<td>多路仪表</td>
-<td><code>RM3</code>–<code>RM8</code>（PWR/ALC/SWR/Id/Vd）</td>
+<td data-label="界面元素">多路仪表</td>
+<td data-label="后台命令/通道"><code>RM3</code>–<code>RM8</code>（PWR/ALC/SWR/Id/Vd）</td>
 </tr>
 <tr>
-<td>记忆频道</td>
-<td><code>/api/mem_channels</code>（GET/POST）+ <code>memRecall</code>/<code>memSave</code> WS 消息</td>
+<td data-label="界面元素">记忆频道</td>
+<td data-label="后台命令/通道"><code>/api/mem_channels</code>（GET/POST）+ <code>memRecall</code>/<code>memSave</code> WS 消息</td>
 </tr>
 <tr>
-<td>频谱</td>
-<td><code>/WSspectrum</code>（1701B 帧）+ 电台 <code>EX040101</code>/<code>EX040200</code>（scope 初始化）</td>
+<td data-label="界面元素">频谱</td>
+<td data-label="后台命令/通道"><code>/WSspectrum</code>（1701B 帧）+ 电台 <code>EX040101</code>/<code>EX040200</code>（scope 初始化）</td>
 </tr>
 <tr>
-<td>音频</td>
-<td><code>/WSaudioRX</code>（下行 Opus 48k/PCM）、<code>/WSaudioTX</code>（上行 Opus 48k CBR 64kbps）</td>
+<td data-label="界面元素">音频</td>
+<td data-label="后台命令/通道"><code>/WSaudioRX</code>（下行 Opus 48k/PCM）、<code>/WSaudioTX</code>（上行 Opus 48k CBR 64kbps）</td>
 </tr>
 <tr>
-<td>天调（可选）</td>
-<td><code>/WSatr1000</code>（JSON）+ <code>FT710_ATR1000_HOST</code> 环境变量</td>
+<td data-label="界面元素">天调（可选）</td>
+<td data-label="后台命令/通道"><code>/WSatr1000</code>（JSON）+ <code>FT710_ATR1000_HOST</code> 环境变量</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <p><em>文档维护：与 <code>static/index.html</code>、<code>static/ft710_main.js</code>、<code>static/ft710_ui.js</code> 保持一致；界面改动后请同步本指南与编号图。</em></p>
     </main>
@@ -935,6 +977,11 @@
 <script>
 function toggleMobileMenu() {
     document.querySelector('.nav-links').classList.toggle('active');
+}
+// Collapse the TOC by default on mobile to reduce clutter
+if (window.innerWidth <= 960) {
+    var tocD = document.querySelector('.toc-details');
+    if (tocD) tocD.open = false;
 }
 // Scrollspy for the sidebar TOC + back-to-top
 (function() {

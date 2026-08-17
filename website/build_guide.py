@@ -52,6 +52,38 @@ def convert(md_path: Path):
         return ''.join(out)
     body = _tag_ref_tables(body)
 
+    # Wrap tables in a scroll container and add data-label to each cell
+    # (the mobile stacked-card layout uses data-label for column headers).
+    def _label_tables(body: str) -> str:
+        out, pos = [], 0
+        for m in re.finditer(r'<table[^>]*>.*?</table>', body, re.S):
+            block = m.group(0)
+            headers = [re.sub(r'<[^>]+>', '', h).strip()
+                       for h in re.findall(r'<th[^>]*>(.*?)</th>', block, re.S)]
+            def _label_row(rm):
+                row = rm.group(0)
+                cells = list(re.finditer(r'<td[^>]*>', row))
+                if not cells:
+                    return row
+                chunks, last = [], 0
+                for i, cm in enumerate(cells):
+                    label = headers[i] if i < len(headers) else ''
+                    label = label.replace('"', '&quot;')
+                    tag = cm.group(0)
+                    if 'data-label' not in tag:
+                        tag = tag[:-1] + f' data-label="{label}">'
+                    chunks.append(row[last:cm.start()]); chunks.append(tag)
+                    last = cm.end()
+                chunks.append(row[last:])
+                return ''.join(chunks)
+            block = re.sub(r'<tr[^>]*>(?:(?!</tr>).)*?</tr>', _label_row, block, flags=re.S)
+            out.append(body[pos:m.start()])
+            out.append(f'<div class="table-scroll">{block}</div>')
+            pos = m.end()
+        out.append(body[pos:])
+        return ''.join(out)
+    body = _label_tables(body)
+
     # Number the figures (fig1/fig2) so the hero can link to them.
     figures = [m2.start() for m2 in re.finditer(r'<figure>', body)]
     for i, pos in enumerate(reversed(figures), 1):
@@ -81,6 +113,11 @@ CSS = """
             border-radius: 0.75rem; padding: 1.25rem 1.25rem 1.5rem;
         }
         .guide-toc h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 0.9rem; }
+        .toc-details { margin: 0; }
+        .toc-details summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.9rem; user-select: none; }
+        .toc-details summary::-webkit-details-marker { display: none; }
+        .toc-details summary .fa-chevron-down { transition: transform 0.2s; font-size: 0.7rem; }
+        .toc-details[open] summary .fa-chevron-down { transform: rotate(180deg); }
         .guide-toc ul { list-style: none; margin: 0; padding: 0; }
         .guide-toc ul ul { padding-left: 1rem; margin-top: 0.25rem; }
         .guide-toc a {
@@ -126,8 +163,8 @@ CSS = """
         .guide-content .table-scroll { overflow-x: auto; }
         .guide-content .ref-table td:first-child {
             font-family: var(--font-mono); font-weight: 700; text-align: center; white-space: nowrap;
-            color: #141414; background: var(--accent); border-radius: 999px;
-            width: 2.1em; min-width: 2.1em; line-height: 1;
+            color: #141414; background: var(--accent); border-color: var(--accent);
+            width: 2.2em; min-width: 2.2em;
         }
         .guide-content .ref-table th:first-child { text-align: center; }
         .guide-content .ref-table th:nth-child(2) { white-space: nowrap; }
@@ -157,15 +194,50 @@ CSS = """
         .back-top.show { opacity: 1; pointer-events: auto; }
         .back-top:hover { background: var(--accent-glow); }
 
-        /* ── Responsive ── */
+        /* ── Responsive: layout collapse (tablet / small desktop) ── */
         @media (max-width: 960px) {
             .guide-layout { flex-direction: column; padding: 0 1rem 3rem; gap: 1rem; }
-            .guide-toc { width: 100%; position: static; max-height: 300px; margin-top: 1rem; }
+            .guide-toc { width: 100%; position: static; max-height: none; margin-top: 1rem; }
             .guide-content { padding-top: 1rem; }
             .guide-hero { padding: 2rem 1.25rem 1.75rem; margin-top: 1rem; }
             .guide-hero h1 { font-size: 1.6rem; }
-            .guide-content table { font-size: 0.8125rem; }
-            .guide-content th, .guide-content td { padding: 0.5rem 0.6rem; }
+        }
+
+        /* ── Responsive: stack tables into labeled cards (mobile) ── */
+        @media (max-width: 700px) {
+            .guide-hero { padding: 1.5rem 1.1rem 1.4rem; margin-top: 0.5rem; }
+            .guide-hero h1 { font-size: 1.45rem; }
+            .guide-hero p { font-size: 0.875rem; margin-bottom: 1rem; }
+            .guide-hero .btn { font-size: 0.8125rem; padding: 0.45rem 0.85rem; }
+            .guide-hero .badge { font-size: 0.66rem; }
+            .guide-toc { padding: 1rem 1rem 0.9rem; }
+
+            .guide-content .table-scroll { overflow: visible; }
+            .guide-content colgroup { display: none; }
+            .guide-content table, .guide-content thead, .guide-content tbody,
+            .guide-content tr, .guide-content th, .guide-content td { display: block; width: 100%; box-sizing: border-box; }
+            .guide-content thead { display: none; }
+            .guide-content table { border: none; margin: 0.75rem 0 1.25rem; }
+            .guide-content tbody tr { border: 1px solid var(--border); border-radius: 0.7rem; margin-bottom: 0.8rem; background: var(--bg-card); overflow: hidden; }
+            .guide-content tbody tr:hover, .guide-content tbody tr:nth-child(even) { background: var(--bg-card); }
+            .guide-content td { border: none; border-bottom: 1px solid var(--border); padding: 0.55rem 0.9rem; text-align: left; font-size: 0.875rem; line-height: 1.65; }
+            .guide-content td:last-child { border-bottom: none; }
+            .guide-content td::before {
+                content: attr(data-label);
+                display: block; font-size: 0.66rem; font-weight: 600;
+                letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.25rem;
+            }
+            .guide-content td:not([data-label])::before { display: none; }
+            /* ref-table: number badge stays a chip, control name stands out */
+            .guide-content .ref-table td:first-child {
+                display: inline-block; width: 2em; height: 2em; line-height: 2em;
+                min-width: 0; border-radius: 999px; background: var(--accent);
+                color: #141414; text-align: center; font-weight: 700; font-size: 0.9rem;
+                margin: 0.6rem 0 0.2rem 0.9rem; padding: 0; border: none;
+            }
+            .guide-content .ref-table td:first-child::before,
+            .guide-content .ref-table td:nth-child(2)::before { display: none; }
+            .guide-content .ref-table td:nth-child(2) { font-weight: 600; color: var(--text-primary); font-size: 1rem; }
         }
 """
 
@@ -226,8 +298,10 @@ def build_page(toc: str, body_html: str, lang: str) -> str:
 
 <div class="guide-layout">
     <aside class="guide-toc">
-        <h4>目录 · Contents</h4>
+        <details class="toc-details" open>
+            <summary><span>目录 · Contents</span><i class="fas fa-chevron-down"></i></summary>
 {toc}
+        </details>
     </aside>
     <main class="guide-content">
 {body_html}
@@ -247,6 +321,11 @@ def build_page(toc: str, body_html: str, lang: str) -> str:
 <script>
 function toggleMobileMenu() {{
     document.querySelector('.nav-links').classList.toggle('active');
+}}
+// Collapse the TOC by default on mobile to reduce clutter
+if (window.innerWidth <= 960) {{
+    var tocD = document.querySelector('.toc-details');
+    if (tocD) tocD.open = false;
 }}
 // Scrollspy for the sidebar TOC + back-to-top
 (function() {{
