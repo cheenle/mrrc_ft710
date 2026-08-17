@@ -196,7 +196,7 @@ CSS = """
 
         /* ── Responsive: layout collapse (tablet / small desktop) ── */
         @media (max-width: 960px) {
-            .guide-layout { flex-direction: column; padding: 0 1rem 3rem; gap: 1rem; }
+            .guide-layout { flex-direction: column; padding: 0 1rem 3rem; gap: 1rem; align-items: stretch; }
             .guide-toc { width: 100%; position: static; max-height: none; margin-top: 1rem; }
             .guide-content { padding-top: 1rem; }
             .guide-hero { padding: 2rem 1.25rem 1.75rem; margin-top: 1rem; }
@@ -204,7 +204,7 @@ CSS = """
         }
 
         /* ── Responsive: stack tables into labeled cards (mobile) ── */
-        @media (max-width: 700px) {
+        @media (max-width: 768px) {
             .guide-hero { padding: 1.5rem 1.1rem 1.4rem; margin-top: 0.5rem; }
             .guide-hero h1 { font-size: 1.45rem; }
             .guide-hero p { font-size: 0.875rem; margin-bottom: 1rem; }
@@ -215,7 +215,7 @@ CSS = """
             .guide-content .table-scroll { overflow: visible; }
             .guide-content colgroup { display: none; }
             .guide-content table, .guide-content thead, .guide-content tbody,
-            .guide-content tr, .guide-content th, .guide-content td { display: block; width: 100%; box-sizing: border-box; }
+            .guide-content tr, .guide-content th, .guide-content td { display: block; width: 100%; box-sizing: border-box; white-space: normal; overflow-x: visible; }
             .guide-content thead { display: none; }
             .guide-content table { border: none; margin: 0.75rem 0 1.25rem; }
             .guide-content tbody tr { border: 1px solid var(--border); border-radius: 0.7rem; margin-bottom: 0.8rem; background: var(--bg-card); overflow: hidden; }
