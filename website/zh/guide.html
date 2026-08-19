@@ -225,11 +225,11 @@
 <tbody>
 <tr>
 <td data-label="步骤">1. 启动服务</td>
-<td data-label="说明">在电台电脑上运行 <code>python server.py</code>（或 Windows 安装版/桌面启动器），服务默认监听 <code>0.0.0.0:8888</code>，HTTPS 优先（首次运行自动生成自签名证书）。</td>
+<td data-label="说明">在电台电脑上运行 <code>python server.py</code>（或 Windows 安装版/桌面启动器），服务默认监听 <code>::</code>（IPv6 双栈）/ <code>0.0.0.0:8888</code>，HTTPS 优先（首次运行自动生成自签名证书）。<strong>当前部署实例</strong>：<code>python server.py --host radio.vlsc.net --port 3388</code>。</td>
 </tr>
 <tr>
 <td data-label="步骤">2. 打开页面</td>
-<td data-label="说明">手机/电脑浏览器访问 <code>https://&lt;服务器IP&gt;:8888</code>（局域网）或 <code>http://localhost:8888</code>（本机）。iPhone 上建议用 Safari 并「添加到主屏幕」以获得 PWA 全屏体验。</td>
+<td data-label="说明">手机/电脑浏览器访问 <strong><code>https://radio.vlsc.net:3388</code></strong>（当前部署实例）；局域网内也可用 <code>https://&lt;服务器IP&gt;:8888</code>，本机 <code>http://localhost:8888</code>。iPhone 上建议用 Safari 并「添加到主屏幕」以获得 PWA 全屏体验。</td>
 </tr>
 <tr>
 <td data-label="步骤">3. 登录</td>
