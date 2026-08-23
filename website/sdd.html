@@ -5,202 +5,175 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="MRRC FT-710 Software Design Description (SDD) overview: architecture decisions, service model, component model, and version history.">
     <meta name="author" content="BG1SB">
-    <meta name="theme-color" content="#0a0a0a">
+    <meta name="theme-color" content="#050a08">
     <title>MRRC FT-710 SDD</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/octen.css?v=4">
-    <link rel="stylesheet" href="css/sunsdrmobile.css?v=1">
-    <link rel="stylesheet" href="css/ft710.css">
+    <link rel="stylesheet" href="css/scope.css?v=1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body data-site="mrrc_ft710">
+<body data-site="mrrc_ft710" class="fx-grid">
 
-<nav class="navbar">
-    <div class="container navbar-content">
-        <a href="index.html" class="logo">
-            <span class="logo-icon"><i class="fas fa-file-lines"></i></span>
-            <span>FT-710 <span style="color: var(--accent);">SDD</span></span>
-        </a>
-        <ul class="nav-links">
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#updates">V2.18</a></li>
-            <li><a href="#chapters">Chapters</a></li>
-            <li><a href="#decisions">AD Index</a></li>
-            <li><a href="https://github.com/cheenle/mrrc_ft710/tree/main/SDD" target="_blank" rel="noopener">GitHub</a></li>
-        </ul>
-        <div class="nav-actions">
-            <a href="zh/sdd.html" class="lang-btn">中文</a>
-            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
-        </div>
+<nav class="scope-site-nav">
+  <div class="container scope-site-nav-inner">
+    <a href="index.html" class="scope-site-brand fx-glow">
+      <i class="fas fa-file-lines"></i>
+      <span>FT-710 <span style="color:var(--scope-primary)">SDD</span></span>
+    </a>
+    <ul class="scope-site-nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#updates">V2.18</a></li>
+      <li><a href="#chapters">Chapters</a></li>
+      <li><a href="#decisions">AD Index</a></li>
+      <li><a href="https://github.com/cheenle/mrrc_ft710/tree/main/SDD" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:0.75rem;">
+      <a href="zh/sdd.html" class="scope-btn" style="padding:0.4rem 0.8rem;font-size:0.75rem;">中文</a>
+      <button class="scope-site-nav-toggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
     </div>
+  </div>
 </nav>
 
-<section class="hero">
-    <div class="hero-content">
-        <div class="hero-badge">
-            <i class="fas fa-book"></i>
-            <span>SDD V2.18 · 2026-08-16</span>
-        </div>
-        <h1 class="hero-title">MRRC FT-710<br><span class="gradient">Software Design Description</span></h1>
-        <p class="hero-subtitle">
-            Canonical design record for architecture, interfaces, operational model,
-            and runtime evolution of the FT-710 web control system.
-        </p>
-        <div class="hero-actions">
-            <a href="sdd/index.html" class="btn btn-primary btn-large">
-                <i class="fas fa-book"></i> Browse SDD Chapters
-            </a>
-            <a href="index.html" class="btn btn-secondary btn-large">
-                <i class="fas fa-arrow-left"></i> Back to Product Page
-            </a>
-        </div>
+<section class="scope-hero" style="padding:calc(var(--scope-gn-h) + var(--scope-nav-h) + 4rem) 0 4rem; background:radial-gradient(circle at 70% 30%, rgba(0,255,65,0.08), transparent 40%), var(--scope-bg);">
+  <div class="container" style="position:relative; z-index:1;">
+    <div class="section-label"><i class="fas fa-book"></i> SDD V2.18 · 2026-08-16</div>
+    <h1 class="fx-glow" style="font-family:var(--scope-font-mono); font-size:clamp(2.2rem,6vw,4rem); font-weight:700; margin:0 0 1rem; line-height:1.1;">
+      MRRC FT-710<br><span style="color:var(--scope-primary)">Software Design Description</span>
+    </h1>
+    <p style="color:var(--scope-text-2); font-size:1.15rem; max-width:640px; margin:0 0 2rem;">
+      Canonical design record for architecture, interfaces, operational model,
+      and runtime evolution of the FT-710 web control system.
+    </p>
+    <div style="display:flex; flex-wrap:wrap; gap:1rem;">
+      <a href="sdd/index.html" class="scope-btn scope-btn-primary"><i class="fas fa-book"></i> Browse SDD Chapters</a>
+      <a href="index.html" class="scope-btn"><i class="fas fa-arrow-left"></i> Back to Product Page</a>
     </div>
+  </div>
 </section>
 
-<section class="section" id="overview" style="background: var(--bg-secondary);">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-label">Overview</span>
-            <h2 class="section-title">SDD Scope</h2>
-            <p class="section-subtitle">IBM TeamSD aligned, 15 chapters, implementation-grounded content.</p>
-        </div>
-        <table>
-            <thead>
-            <tr><th>Attribute</th><th>Value</th></tr>
-            </thead>
-            <tbody>
-            <tr><td>Document ID</td><td>SDD-MRRC-FT710-2026-001</td></tr>
-            <tr><td>Version</td><td>V2.18</td></tr>
-            <tr><td>Baseline Date</td><td>2026-08-16</td></tr>
-            <tr><td>Runtime</td><td>Python 3.12+, FastAPI, Uvicorn, PyAudio, NumPy</td></tr>
-            <tr><td>Frontend</td><td>HTML5, CSS3, vanilla JavaScript, Web Audio API</td></tr>
-            <tr><td>Core Interfaces</td><td>4 WebSockets + Serial CAT + FT4222 SPI + USB Audio</td></tr>
-            </tbody>
-        </table>
-    </div>
+<section class="scope-section scope-section-alt" id="overview">
+  <div class="container">
+    <div class="section-label">Overview</div>
+    <h2 class="section-title">SDD Scope</h2>
+    <p class="section-subtitle">IBM TeamSD aligned, 15 chapters, implementation-grounded content.</p>
+    <table class="scope-table">
+      <thead>
+      <tr><th>Attribute</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>Document ID</td><td>SDD-MRRC-FT710-2026-001</td></tr>
+      <tr><td>Version</td><td>V2.18</td></tr>
+      <tr><td>Baseline Date</td><td>2026-08-16</td></tr>
+      <tr><td>Runtime</td><td>Python 3.12+, FastAPI, Uvicorn, PyAudio, NumPy</td></tr>
+      <tr><td>Frontend</td><td>HTML5, CSS3, vanilla JavaScript, Web Audio API</td></tr>
+      <tr><td>Core Interfaces</td><td>4 WebSockets + Serial CAT + FT4222 SPI + USB Audio</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
-<section class="section" id="updates" style="background: var(--bg-primary);">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-label">Latest Update</span>
-            <h2 class="section-title">What Changed In V2.18</h2>
-        </div>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="icon"><i class="fas fa-mobile-screen-button"></i></div>
-                <h3>Native Android Client</h3>
-                <p>New <code>FT710Android/</code> subproject (Kotlin + Jetpack Compose, minSdk 26): 4+1 WebSocket channels, NDK-built libopus, DataStore + Keystore credentials — functionally aligned with the web frontend (control, RX/TX audio, spectrum, meters, memory channels, optional ATR1000).</p>
-            </div>
-            <div class="feature-card">
-                <div class="icon"><i class="fas fa-shield-halved"></i></div>
-                <h3>PTT Safety by Design</h3>
-                <p>Pure-Kotlin PTTManager state machine: press only when connected, gesture-<code>finally</code> release, 500ms watchdog with <code>onStuckTX</code>, lifecycle <code>onStop</code> force-release — the iOS P0 race classes are designed out, not patched.</p>
-            </div>
-            <div class="feature-card">
-                <div class="icon"><i class="fas fa-chart-area"></i></div>
-                <h3>Web UI Compaction</h3>
-                <p>Waterfall/FFT canvases compacted (mobile 45/22px, desktop 80/40px); page scrolls instead of a fixed viewport; RF Gain slider moved from the controls row into the menu Settings.</p>
-            </div>
-            <div class="feature-card">
-                <div class="icon"><i class="fas fa-circle-check"></i></div>
-                <h3>Android Verification</h3>
-                <p>33 JVM tests green; <code>./gradlew test assembleDebug lintDebug</code> clean; APK ships NDK libopus. Design spec + 19-task plan marked implemented; device acceptance pending.</p>
-            </div>
-        </div>
+<section class="scope-section" id="updates">
+  <div class="container">
+    <div class="section-label">Latest Update</div>
+    <h2 class="section-title">What Changed In V2.18</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem;">
+      <div class="scope-card">
+        <div style="color:var(--scope-primary); margin-bottom:0.5rem;"><i class="fas fa-mobile-screen-button fa-lg"></i></div>
+        <h3 style="margin:0 0 0.5rem; color:var(--scope-text);">Native Android Client</h3>
+        <p style="color:var(--scope-text-2); font-size:0.9375rem; margin:0;">New <code class="scope-code">FT710Android/</code> subproject (Kotlin + Jetpack Compose, minSdk 26): 4+1 WebSocket channels, NDK-built libopus, DataStore + Keystore credentials — functionally aligned with the web frontend (control, RX/TX audio, spectrum, meters, memory channels, optional ATR1000).</p>
+      </div>
+      <div class="scope-card">
+        <div style="color:var(--scope-primary); margin-bottom:0.5rem;"><i class="fas fa-shield-halved fa-lg"></i></div>
+        <h3 style="margin:0 0 0.5rem; color:var(--scope-text);">PTT Safety by Design</h3>
+        <p style="color:var(--scope-text-2); font-size:0.9375rem; margin:0;">Pure-Kotlin PTTManager state machine: press only when connected, gesture-<code class="scope-code">finally</code> release, 500ms watchdog with <code class="scope-code">onStuckTX</code>, lifecycle <code class="scope-code">onStop</code> force-release — the iOS P0 race classes are designed out, not patched.</p>
+      </div>
+      <div class="scope-card">
+        <div style="color:var(--scope-primary); margin-bottom:0.5rem;"><i class="fas fa-chart-area fa-lg"></i></div>
+        <h3 style="margin:0 0 0.5rem; color:var(--scope-text);">Web UI Compaction</h3>
+        <p style="color:var(--scope-text-2); font-size:0.9375rem; margin:0;">Waterfall/FFT canvases compacted (mobile 45/22px, desktop 80/40px); page scrolls instead of a fixed viewport; RF Gain slider moved from the controls row into the menu Settings.</p>
+      </div>
+      <div class="scope-card">
+        <div style="color:var(--scope-primary); margin-bottom:0.5rem;"><i class="fas fa-circle-check fa-lg"></i></div>
+        <h3 style="margin:0 0 0.5rem; color:var(--scope-text);">Android Verification</h3>
+        <p style="color:var(--scope-text-2); font-size:0.9375rem; margin:0;">33 JVM tests green; <code class="scope-code">./gradlew test assembleDebug lintDebug</code> clean; APK ships NDK libopus. Design spec + 19-task plan marked implemented; device acceptance pending.</p>
+      </div>
     </div>
+  </div>
 </section>
 
-<section class="section" id="chapters" style="background: var(--bg-secondary);">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-label">Chapter Index</span>
-            <h2 class="section-title">15 SDD Chapters</h2>
-        </div>
-        <div class="steps">
-            <div class="step"><h4><a href="sdd/01-executive-summary.html">01 Executive Summary</a></h4></div>
-            <div class="step"><h4><a href="sdd/02-business-direction.html">02 Business Direction</a></h4></div>
-            <div class="step"><h4><a href="sdd/03-project-definition.html">03 Project Definition</a></h4></div>
-            <div class="step"><h4><a href="sdd/04-system-context.html">04 System Context</a></h4></div>
-            <div class="step"><h4><a href="sdd/05-non-functional-requirements.html">05 Non-Functional Requirements</a></h4></div>
-            <div class="step"><h4><a href="sdd/06-use-case-model.html">06 Use Case Model</a></h4></div>
-            <div class="step"><h4><a href="sdd/07-subject-area-model.html">07 Subject Area Model</a></h4></div>
-            <div class="step"><h4><a href="sdd/08-architecture-decisions.html">08 Architecture Decisions</a></h4></div>
-            <div class="step"><h4><a href="sdd/09-architecture-overview.html">09 Architecture Overview</a></h4></div>
-            <div class="step"><h4><a href="sdd/10-service-model.html">10 Service Model</a></h4></div>
-            <div class="step"><h4><a href="sdd/11-component-model.html">11 Component Model</a></h4></div>
-            <div class="step"><h4><a href="sdd/12-operational-model.html">12 Operational Model</a></h4></div>
-            <div class="step"><h4><a href="sdd/13-feasibility-assessment.html">13 Feasibility Assessment</a></h4></div>
-            <div class="step"><h4><a href="sdd/14-version-history.html">14 Version History</a></h4></div>
-            <div class="step"><h4><a href="sdd/15-ptt-safety-architecture.html">15 PTT Safety Architecture</a></h4></div>
-        </div>
+<section class="scope-section scope-section-alt" id="chapters">
+  <div class="container">
+    <div class="section-label">Chapter Index</div>
+    <h2 class="section-title">15 SDD Chapters</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.75rem;">
+      <div class="scope-card" style="padding:1rem;"><h4 style="margin:0;"><a href="sdd/01-executive-summary.html">01 Executive Summary</a></h4></div>
+      <div class="scope-card" style="padding:1rem;"><h4 style="margin:0;"><a href="sdd/02-business-direction.html">02 Business Direction</a></h4></div>
+      <div class="scope-card" style="padding:1rem;"><h4 style="margin:0;"><a href="sdd/03-project-definition.html">03 Project Definition</a></h4></div>
+      <div class="scope-card" style="padding:1rem;"><h4 style="margin:0;"><a href="sdd/04-system-context.html">04 System Context</a></h4></div>
+      <div class="scope-card" style="padding:1rem;"><h4 style="margin:0;"><a href="sdd/05-non-functional-requirements.html">05 Non-Functional Requirements</a></h4></div>
+      <div class="scope-card" style="padding:1rem;"><h4 style="margin:0;"><a href="sdd/06-use-case-model.html">06 Use Case Model</a></h4></div>
+      <div class="scope-card" style="padding:1rem;"><h4 style="margin:0;"><a href="sdd/07-subject-area-model.html">07 Subject Area Model</a></h4></div>
+      <div class="scope-card" style="padding:1rem;"><h4 style="margin:0;"><a href="sdd/08-architecture-decisions.html">08 Architecture Decisions</a></h4></div>
+      <div class="scope-card" style="padding:1rem;"><h4 style="margin:0;"><a href="sdd/09-architecture-overview.html">09 Architecture Overview</a></h4></div>
+      <div class="scope-card" style="padding:1rem;"><h4 style="margin:0;"><a href="sdd/10-service-model.html">10 Service Model</a></h4></div>
+      <div class="scope-card" style="padding:1rem;"><h4 style="margin:0;"><a href="sdd/11-component-model.html">11 Component Model</a></h4></div>
+      <div class="scope-card" style="padding:1rem;"><h4 style="margin:0;"><a href="sdd/12-operational-model.html">12 Operational Model</a></h4></div>
+      <div class="scope-card" style="padding:1rem;"><h4 style="margin:0;"><a href="sdd/13-feasibility-assessment.html">13 Feasibility Assessment</a></h4></div>
+      <div class="scope-card" style="padding:1rem;"><h4 style="margin:0;"><a href="sdd/14-version-history.html">14 Version History</a></h4></div>
+      <div class="scope-card" style="padding:1rem;"><h4 style="margin:0;"><a href="sdd/15-ptt-safety-architecture.html">15 PTT Safety Architecture</a></h4></div>
     </div>
+  </div>
 </section>
 
-<section class="section" id="decisions" style="background: var(--bg-primary);">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-label">Architecture Decisions</span>
-            <h2 class="section-title">AD-001 ... AD-015</h2>
-        </div>
-        <div class="tech-stack">
-            <span class="tech-tag">AD-001 FastAPI/Uvicorn</span>
-            <span class="tech-tag">AD-002 Direct CAT</span>
-            <span class="tech-tag">AD-003 Dirty State Broadcast</span>
-            <span class="tech-tag">AD-004 Tagged Opus/PCM Audio</span>
-            <span class="tech-tag">AD-005 scope_pipe Isolation</span>
-            <span class="tech-tag">AD-006 Dual-Mode Spectrum</span>
-            <span class="tech-tag">AD-007 PTT Safety Flow</span>
-            <span class="tech-tag">AD-008 Audio Auto-Detection</span>
-            <span class="tech-tag">AD-009 7-Task Polling</span>
-            <span class="tech-tag">AD-010 JSON Memory Channels</span>
-            <span class="tech-tag">AD-011 48kHz Codec + 44.1kHz Bridge</span>
-            <span class="tech-tag">AD-012 Active-VFO Tracking</span>
-            <span class="tech-tag">AD-013 Meter Calibration</span>
-            <span class="tech-tag">AD-014 CAT Errata Handling</span>
-            <span class="tech-tag">AD-015 Priority CAT Preemption</span>
-        </div>
+<section class="scope-section" id="decisions">
+  <div class="container">
+    <div class="section-label">Architecture Decisions</div>
+    <h2 class="section-title">AD-001 ... AD-015</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+      <span class="scope-btn" style="cursor:default;">AD-001 FastAPI/Uvicorn</span>
+      <span class="scope-btn" style="cursor:default;">AD-002 Direct CAT</span>
+      <span class="scope-btn" style="cursor:default;">AD-003 Dirty State Broadcast</span>
+      <span class="scope-btn" style="cursor:default;">AD-004 Tagged Opus/PCM Audio</span>
+      <span class="scope-btn" style="cursor:default;">AD-005 scope_pipe Isolation</span>
+      <span class="scope-btn" style="cursor:default;">AD-006 Dual-Mode Spectrum</span>
+      <span class="scope-btn" style="cursor:default;">AD-007 PTT Safety Flow</span>
+      <span class="scope-btn" style="cursor:default;">AD-008 Audio Auto-Detection</span>
+      <span class="scope-btn" style="cursor:default;">AD-009 7-Task Polling</span>
+      <span class="scope-btn" style="cursor:default;">AD-010 JSON Memory Channels</span>
+      <span class="scope-btn" style="cursor:default;">AD-011 48kHz Codec + 44.1kHz Bridge</span>
+      <span class="scope-btn" style="cursor:default;">AD-012 Active-VFO Tracking</span>
+      <span class="scope-btn" style="cursor:default;">AD-013 Meter Calibration</span>
+      <span class="scope-btn" style="cursor:default;">AD-014 CAT Errata Handling</span>
+      <span class="scope-btn" style="cursor:default;">AD-015 Priority CAT Preemption</span>
     </div>
+  </div>
 </section>
 
-<footer class="footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-section">
-                <h4>MRRC FT-710 SDD</h4>
-                <p>Design documentation aligned with implementation state.</p>
-            </div>
-            <div class="footer-section">
-                <h4>Links</h4>
-                <ul>
-                    <li><a href="index.html">FT-710 Website</a></li>
-                    <li><a href="https://github.com/cheenle/mrrc_ft710/tree/main/SDD" target="_blank" rel="noopener">SDD Folder</a></li>
-                    <li><a href="https://github.com/cheenle/mrrc_ft710/blob/main/SDD/README.md" target="_blank" rel="noopener">SDD README</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 MRRC FT-710 Project. Open Source under GPLv3 License.</p>
-        </div>
+<footer class="scope-footer" style="border-top:1px solid var(--scope-border); padding:2.5rem 0; background:var(--scope-surface);">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; margin-bottom:2rem;">
+      <div>
+        <h4 style="margin:0 0 0.75rem; color:var(--scope-text);">MRRC FT-710 SDD</h4>
+        <p style="color:var(--scope-text-2); margin:0;">Design documentation aligned with implementation state.</p>
+      </div>
+      <div>
+        <h4 style="margin:0 0 0.75rem; color:var(--scope-text);">Links</h4>
+        <ul style="list-style:none; margin:0; padding:0;">
+          <li><a href="index.html">FT-710 Website</a></li>
+          <li><a href="https://github.com/cheenle/mrrc_ft710/tree/main/SDD" target="_blank" rel="noopener">SDD Folder</a></li>
+          <li><a href="https://github.com/cheenle/mrrc_ft710/blob/main/SDD/README.md" target="_blank" rel="noopener">SDD README</a></li>
+        </ul>
+      </div>
     </div>
+    <div style="border-top:1px solid var(--scope-border); padding-top:1.5rem; color:var(--scope-text-muted); font-size:0.875rem;">
+      <p style="margin:0;">&copy; 2026 MRRC FT-710 Project. Open Source under GPLv3 License.</p>
+    </div>
+  </div>
 </footer>
 
-<script>
-function toggleMobileMenu() {
-    document.querySelector('.nav-links').classList.toggle('active');
-}
-document.querySelectorAll('a[href^="#"]').forEach((a) => {
-    a.addEventListener('click', function (e) {
-        e.preventDefault();
-        const t = document.querySelector(this.getAttribute('href'));
-        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-});
-</script>
-<script src="js/global-nav.js?v=2" defer data-gn="1"></script>
+<script src="js/scope.js?v=1" defer></script>
 </body>
 </html>
