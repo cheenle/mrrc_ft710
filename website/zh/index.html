@@ -12,20 +12,19 @@
       content="FT-710, 八重洲 FT-710, SCU-LAN10 替代, 远程电台控制, FT4222 SPI, 瀑布频谱, 业余无线电, Opus 音频, WebSocket CAT"
     />
     <meta name="author" content="BG1SB" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#050a08" />
 
     <title>MRRC FT-710 — 软件化 SCU-LAN10 替代方案</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="../css/octen.css?v=4" />
-    <link rel="stylesheet" href="../css/sunsdrmobile.css?v=1" />
-    <link rel="stylesheet" href="../css/ft710.css" />
+    <link rel="stylesheet" href="../css/scope.css?v=1" />
+    <link rel="stylesheet" href="../css/mrrc_ft710.scope.css?v=1" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
@@ -34,17 +33,17 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23f0a030' width='100' height='100' rx='20'/><text y='.9em' x='50%' text-anchor='middle' font-size='60'>📻</text></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2300ff41' width='100' height='100' rx='20'/><text y='.9em' x='50%' text-anchor='middle' font-size='60'>📻</text></svg>"
     />
   </head>
-  <body data-site="mrrc_ft710">
-    <nav class="navbar">
-      <div class="container navbar-content">
-        <a href="#" class="logo">
-          <span class="logo-icon"><i class="fas fa-microchip"></i></span>
-          <span>MRRC FT<span style="color: var(--accent)">‑710</span></span>
+  <body data-site="mrrc_ft710" class="fx-grid">
+    <nav class="scope-site-nav">
+      <div class="container scope-site-nav-inner">
+        <a href="#" class="scope-site-brand fx-glow">
+          <i class="fas fa-microchip"></i>
+          <span>MRRC FT<span style="color: var(--scope-primary)">-710</span></span>
         </a>
-        <ul class="nav-links">
+        <ul class="scope-site-nav-links">
           <li><a href="#video">宣传片</a></li>
           <li><a href="#features">功能特性</a></li>
           <li><a href="#download">下载</a></li>
@@ -54,36 +53,32 @@
           <li><a href="../guide.html">操作指南</a></li>
           <li><a href="../sdd.html">SDD</a></li>
           <li><a href="../fde.html">FDE</a></li>
+          <li><a href="/mrrc_modern/">Modern</a></li>
           <li>
             <a
               href="https://github.com/cheenle/mrrc_ft710"
               target="_blank"
               rel="noopener"
             >
-              <i class="fab fa-github"></i> GitHub
+              <i class="fab fa-github"></i>
             </a>
           </li>
         </ul>
-        <div class="nav-actions">
-          <a href="../index.html" class="lang-btn">English</a>
-          <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
-            <i class="fas fa-bars"></i>
-          </button>
+        <div class="scope-site-nav-actions">
+          <a href="../index.html" class="scope-btn" style="padding:0.4rem 0.8rem;font-size:0.75rem;">English</a>
+          <button class="scope-site-nav-toggle" aria-label="切换菜单"><i class="fas fa-bars"></i></button>
         </div>
       </div>
     </nav>
 
-    <section class="hero">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <i class="fas fa-check-circle"></i>
-          <span>v1.8.0 · 稳定版</span>
-        </div>
-        <h1 class="hero-title">
+    <section class="scope-hero">
+      <div class="container">
+        <div class="section-label">v1.8.0 · 稳定版</div>
+        <h1 class="fx-glow">
           一根 USB 线<br />
-          <span class="gradient">任意设备操控</span>
+          任意设备操控
         </h1>
-        <p class="hero-subtitle">
+        <p>
           八重洲 FT-710 HF/50MHz 电台的软件化 SCU-LAN10 替代方案。
           FT4222 SPI 实时 FFT 频谱图 + 瀑布图、双向 Opus 48kHz 音频、
           4 路 WebSocket 全功能 CAT 控制——无需 200 美元的硬件盒子。
@@ -91,16 +86,16 @@
         <div class="hero-actions">
           <a
             href="../downloads/MRRC-FT710-Setup.exe"
-            class="btn btn-primary btn-large"
+            class="scope-btn scope-btn-primary"
           >
             <i class="fab fa-windows"></i> Windows 安装包 v1.8.0
           </a>
-          <a href="#features" class="btn btn-secondary btn-large">
+          <a href="#features" class="scope-btn">
             <i class="fas fa-arrow-down"></i> 了解功能
           </a>
           <a
             href="https://github.com/cheenle/mrrc_ft710"
-            class="btn btn-secondary btn-large"
+            class="scope-btn"
             target="_blank"
             rel="noopener"
           >
@@ -111,10 +106,7 @@
     </section>
 
     <!-- 截图 -->
-    <section
-      class="section"
-      style="background: var(--bg-primary); padding: 2rem 0"
-    >
+    <section class="scope-section" style="padding: 2rem 0">
       <div class="container" style="text-align: center">
         <img
           src="../images/IMG_8888.PNG"
@@ -122,37 +114,25 @@
           style="
             max-width: 360px;
             width: 100%;
-            border-radius: 14px;
+            border-radius: var(--scope-radius);
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
           "
           loading="lazy"
         />
-        <p
-          style="
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            margin-top: 0.75rem;
-          "
-        >
+        <p style="color: var(--scope-text-muted); font-size: 0.8rem; margin-top: 0.75rem">
           FT-710 Web 控制 — iPhone 上的 FFT 频谱图 + 瀑布图
         </p>
       </div>
     </section>
 
     <!-- 宣传视频 -->
-    <section
-      class="section"
-      id="video"
-      style="background: var(--bg-primary)"
-    >
+    <section class="scope-section scope-section-alt" id="video">
       <div class="container" style="text-align: center">
-        <div class="section-header">
-          <span class="section-label">宣传片</span>
-          <h2 class="section-title">观看宣传视频</h2>
-          <p class="section-subtitle">
-            两分钟了解 FT-710 Web Control：远程操控、实时频谱、双向音频。
-          </p>
-        </div>
+        <div class="section-label">宣传片</div>
+        <h2 class="section-title">观看宣传视频</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto">
+          两分钟了解 FT-710 Web Control：远程操控、实时频谱、双向音频。
+        </p>
         <video
           controls
           preload="none"
@@ -160,7 +140,7 @@
           style="
             max-width: 960px;
             width: 100%;
-            border-radius: 14px;
+            border-radius: var(--scope-radius);
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
           "
         >
@@ -171,23 +151,17 @@
     </section>
 
     <!-- 功能特性 -->
-    <section
-      class="section"
-      id="features"
-      style="background: var(--bg-secondary)"
-    >
+    <section class="scope-section" id="features">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">功能特性</span>
-          <h2 class="section-title">完整的 FT-710 远程控制</h2>
-          <p class="section-subtitle">
-            FT4222 SPI 真实频谱、双向 Opus 音频、全功能 CAT 控制与多层 PTT
-            安全——一切专为 FT-710 打造，全链路零中间件。
-          </p>
-        </div>
+        <div class="section-label">功能特性</div>
+        <h2 class="section-title">完整的 FT-710 远程控制</h2>
+        <p class="section-subtitle">
+          FT4222 SPI 真实频谱、双向 Opus 音频、全功能 CAT 控制与多层 PTT
+          安全——一切专为 FT-710 打造，全链路零中间件。
+        </p>
 
-        <div class="features-grid">
-          <div class="feature-card animate">
+        <div class="scope-card-grid scope-reveal">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-chart-bar"></i></div>
             <h3>FT4222 SPI 真实频谱</h3>
             <p>
@@ -202,7 +176,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-wave-square"></i></div>
             <h3>FFT 频谱线 + 瀑布图</h3>
             <p>
@@ -216,7 +190,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-headphones"></i></div>
             <h3>双向 Opus 音频</h3>
             <p>
@@ -232,7 +206,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-sliders-h"></i></div>
             <h3>全功能 CAT 控制</h3>
             <p>
@@ -247,7 +221,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-code-branch"></i></div>
             <h3>自适应 7 任务轮询</h3>
             <p>
@@ -261,7 +235,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-gauge-high"></i></div>
             <h3>仪表与记忆频道</h3>
             <p>
@@ -275,7 +249,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-tower-broadcast"></i></div>
             <h3>ATR1000 天调联动</h3>
             <p>
@@ -289,7 +263,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-shield-halved"></i></div>
             <h3>多层 PTT 安全</h3>
             <p>
@@ -304,7 +278,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-mobile-alt"></i></div>
             <h3>移动优先界面</h3>
             <p>
@@ -323,42 +297,30 @@
     </section>
 
     <!-- 下载 -->
-    <section
-      class="section"
-      id="download"
-      style="background: var(--bg-primary)"
-    >
+    <section class="scope-section scope-section-alt" id="download">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">下载</span>
-          <h2 class="section-title">Windows 桌面安装包</h2>
-          <p class="section-subtitle">
-            Windows 11/12 x64——内嵌 Python 3.12 运行时，无需手动安装
-            Python。开始菜单启动器，用户配置存于 %LOCALAPPDATA%。
-          </p>
-        </div>
+        <div class="section-label">下载</div>
+        <h2 class="section-title">Windows 桌面安装包</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto; text-align: center">
+          Windows 11/12 x64——内嵌 Python 3.12 运行时，无需手动安装
+          Python。开始菜单启动器，用户配置存于 %LOCALAPPDATA%。
+        </p>
 
         <div
-          style="
-            background: var(--bg-secondary);
-            border: 1px solid var(--accent);
-            border-radius: 14px;
-            padding: 1.75rem 2rem;
-            max-width: 720px;
-            margin: 0 auto;
-          "
+          class="scope-card"
+          style="max-width: 720px; margin: 0 auto; border-color: var(--scope-primary)"
         >
           <p style="margin: 0 0 0.25rem; font-size: 1.15rem">
-            <i class="fab fa-windows" style="color: var(--accent)"></i>
+            <i class="fab fa-windows" style="color: var(--scope-primary)"></i>
             <strong> MRRC-FT710-Setup.exe — v1.8.0 稳定版</strong>
           </p>
-          <p style="color: var(--text-muted); margin: 0 0 1rem">
+          <p style="color: var(--scope-text-muted); margin: 0 0 1rem">
             35.2 MB · x64<br />
-            <code style="font-size: 0.76rem"
+            <code class="scope-code" style="font-size: 0.76rem"
               >SHA-256: 36a48a5f3f325d112937751bddcdebc581039d0484a40c95c1b00fd4bcc170ea</code
             >
           </p>
-          <p style="color: var(--text-muted); margin: 0 0 1.25rem">
+          <p style="color: var(--scope-text-muted); margin: 0 0 1.25rem">
             v1.8.0 稳定版保持浏览器/Opus 侧 48 kHz，并始终把每个 960 采样的
             TX 帧转换为 FT-710 固定 44.1 kHz 设备域的 882 采样；PortAudio
             重初始化后仍保持该边界。TX 会话日志新增队列丢帧计数，同一会话重连
@@ -370,19 +332,19 @@
           >
             <a
               href="../downloads/MRRC-FT710-Setup.exe"
-              class="btn btn-primary btn-large"
+              class="scope-btn scope-btn-primary"
             >
               <i class="fab fa-windows"></i> 下载 Windows 版
             </a>
             <a
               href="../downloads/MRRC-FT710-v1.8.0-Windows-x64-Setup.exe"
-              class="btn btn-secondary btn-large"
+              class="scope-btn"
             >
               <i class="fas fa-fingerprint"></i> v1.8.0 版本化安装包
             </a>
             <a
               href="https://github.com/cheenle/mrrc_ft710/releases"
-              class="btn btn-secondary btn-large"
+              class="scope-btn"
               target="_blank"
               rel="noopener"
             >
@@ -393,7 +355,7 @@
         <p
           style="
             text-align: center;
-            color: var(--text-muted);
+            color: var(--scope-text-muted);
             font-size: 0.85rem;
             margin-top: 1.25rem;
           "
@@ -405,28 +367,19 @@
     </section>
 
     <!-- 快速上手 -->
-    <section class="section" id="start" style="background: var(--bg-secondary)">
+    <section class="scope-section" id="start">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">快速上手</span>
-          <h2 class="section-title">五分钟跑起来</h2>
-          <p class="section-subtitle">
-            Windows 用户走安装包路线；macOS / Linux / 树莓派从源码运行。
-            两条路线殊途同归，都是同一个浏览器界面。
-          </p>
-        </div>
+        <div class="section-label">快速上手</div>
+        <h2 class="section-title">五分钟跑起来</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto; text-align: center">
+          Windows 用户走安装包路线；macOS / Linux / 树莓派从源码运行。
+          两条路线殊途同归，都是同一个浏览器界面。
+        </p>
 
-        <h3
-          style="
-            color: var(--text-primary);
-            margin-bottom: 1rem;
-            text-align: center;
-          "
-        >
-          <i class="fab fa-windows" style="color: var(--accent)"></i> 路线 A —
-          Windows 安装包
+        <h3 style="color: var(--scope-text); margin-bottom: 1rem; text-align: center">
+          <i class="fab fa-windows" style="color: var(--scope-primary)"></i> 路线 A — Windows 安装包
         </h3>
-        <div class="steps" style="margin-bottom: 2.5rem">
+        <div class="steps-grid" style="margin-bottom: 2.5rem">
           <div class="step">
             <h4>1 · 安装驱动</h4>
             <p>
@@ -459,17 +412,10 @@
           </div>
         </div>
 
-        <h3
-          style="
-            color: var(--text-primary);
-            margin-bottom: 1rem;
-            text-align: center;
-          "
-        >
-          <i class="fas fa-terminal" style="color: var(--accent)"></i> 路线 B —
-          源码运行（macOS / Linux / 树莓派）
+        <h3 style="color: var(--scope-text); margin-bottom: 1rem; text-align: center">
+          <i class="fas fa-terminal" style="color: var(--scope-primary)"></i> 路线 B — 源码运行（macOS / Linux / 树莓派）
         </h3>
-        <div class="steps">
+        <div class="steps-grid">
           <div class="step">
             <h4>1 · 克隆仓库</h4>
             <p>从 GitHub 获取最新代码</p>
@@ -483,9 +429,7 @@
           <div class="step">
             <h4>3 · 启动服务</h4>
             <p>指定串口启动——自动探测 FT-710 USB 音频设备</p>
-            <code
-              >FT710_SERIAL_PORT=/dev/cu.usbserial-XXXX python server.py</code
-            >
+            <code>FT710_SERIAL_PORT=/dev/cu.usbserial-XXXX python server.py</code>
           </div>
           <div class="step">
             <h4>4 · 打开浏览器</h4>
@@ -497,420 +441,100 @@
     </section>
 
     <!-- 运行需求 -->
-    <section
-      class="section"
-      id="requirements"
-      style="background: var(--bg-primary)"
-    >
+    <section class="scope-section scope-section-alt" id="requirements">
       <div class="container" style="text-align: center">
-        <div class="section-header">
-          <span class="section-label">运行需求</span>
-          <h2 class="section-title">你需要什么</h2>
-        </div>
+        <div class="section-label">运行需求</div>
+        <h2 class="section-title">你需要什么</h2>
         <div class="tech-stack" style="margin-bottom: 0">
-          <span class="tech-tag"
-            ><i class="fas fa-microchip"></i> 八重洲 FT-710</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-usb"></i> USB 线（A→B 或 C→B）</span
-          >
-          <span class="tech-tag"
-            ><i class="fab fa-windows"></i> Windows 安装包（内置 Python）</span
-          >
-          <span class="tech-tag"
-            ><i class="fab fa-python"></i> 或源码运行 Python 3.12+</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-server"></i> Windows / macOS / Linux / 树莓派</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-globe"></i> 现代浏览器</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-microchip"></i> FTDI 库（真频谱需要）</span
-          >
+          <span class="tech-tag"><i class="fas fa-microchip"></i> 八重洲 FT-710</span>
+          <span class="tech-tag"><i class="fas fa-usb"></i> USB 线（A→B 或 C→B）</span>
+          <span class="tech-tag"><i class="fab fa-windows"></i> Windows 安装包（内置 Python）</span>
+          <span class="tech-tag"><i class="fab fa-python"></i> 或源码运行 Python 3.12+</span>
+          <span class="tech-tag"><i class="fas fa-server"></i> Windows / macOS / Linux / 树莓派</span>
+          <span class="tech-tag"><i class="fas fa-globe"></i> 现代浏览器</span>
+          <span class="tech-tag"><i class="fas fa-microchip"></i> FTDI 库（真频谱需要）</span>
         </div>
-        <p
-          style="
-            color: var(--text-muted);
-            margin-top: 1.5rem;
-            font-size: 0.85rem;
-          "
-        >
+        <p style="color: var(--scope-text-muted); margin-top: 1.5rem; font-size: 0.85rem">
           获取 FT4222 SPI 真实频谱需安装 libft4222 + libftd2xx（可从 wfview
           应用包或 FTDI 官网获取）。CAT 控制与音频无需任何 FTDI 库。
         </p>
       </div>
     </section>
 
-    <!-- Architecture -->
-    <section
-      class="section"
-      id="architecture"
-      style="background: var(--bg-primary)"
-    >
+    <!-- 架构 -->
+    <section class="scope-section" id="architecture">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">架构</span>
-          <h2 class="section-title">一个进程，三路 USB 通道</h2>
-          <p class="section-subtitle">
-            4 条 WebSocket 连接，零外部中间件依赖，完全基于 Python
-            异步框架构建。
-          </p>
-        </div>
+        <div class="section-label">架构</div>
+        <h2 class="section-title">一个进程，三路 USB 通道</h2>
+        <p class="section-subtitle">
+          4 条 WebSocket 连接，零外部中间件依赖，完全基于 Python
+          异步框架构建。
+        </p>
 
         <div class="arch-diagram">
-          <svg viewBox="0 0 880 200" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 880 200" xmlns="http://www.w3.org/2000/svg" style="min-width: 880px">
             <defs>
               <linearGradient id="gBoxApp2" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="rgba(240,160,48,0.08)" />
-                <stop offset="100%" stop-color="rgba(240,160,48,0.02)" />
+                <stop offset="0%" stop-color="rgba(0,255,65,0.08)" />
+                <stop offset="100%" stop-color="rgba(0,255,65,0.02)" />
               </linearGradient>
               <linearGradient id="gBoxSrv2" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="rgba(93,173,226,0.08)" />
-                <stop offset="100%" stop-color="rgba(93,173,226,0.02)" />
+                <stop offset="0%" stop-color="rgba(0,184,48,0.08)" />
+                <stop offset="100%" stop-color="rgba(0,184,48,0.02)" />
               </linearGradient>
               <linearGradient id="gBoxHw2" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="rgba(46,204,113,0.08)" />
-                <stop offset="100%" stop-color="rgba(46,204,113,0.02)" />
+                <stop offset="0%" stop-color="rgba(92,122,106,0.08)" />
+                <stop offset="100%" stop-color="rgba(92,122,106,0.02)" />
               </linearGradient>
             </defs>
 
-            <rect
-              x="10"
-              y="15"
-              width="230"
-              height="110"
-              rx="14"
-              fill="url(#gBoxApp2)"
-              stroke="rgba(240,160,48,0.35)"
-              stroke-width="1.5"
-            />
-            <text
-              x="125"
-              y="44"
-              text-anchor="middle"
-              fill="#f0a030"
-              font-size="15"
-              font-weight="700"
-              font-family="inherit"
-            >
-              浏览器
-            </text>
-            <text
-              x="125"
-              y="66"
-              text-anchor="middle"
-              fill="#8899aa"
-              font-size="12"
-              font-family="inherit"
-            >
-              手机 / 平板 / 桌面
-            </text>
-            <text
-              x="125"
-              y="88"
-              text-anchor="middle"
-              fill="#5c6370"
-              font-size="11"
-              font-family="inherit"
-            >
-              AudioWorklet · Canvas
-            </text>
-            <text
-              x="125"
-              y="107"
-              text-anchor="middle"
-              fill="#5c6370"
-              font-size="11"
-              font-family="inherit"
-            >
-              WASM Opus · PWA
-            </text>
+            <rect x="10" y="15" width="230" height="110" rx="14" fill="url(#gBoxApp2)" stroke="rgba(0,255,65,0.35)" stroke-width="1.5" />
+            <text x="125" y="44" text-anchor="middle" fill="#00ff41" font-size="15" font-weight="700" font-family="inherit">浏览器</text>
+            <text x="125" y="66" text-anchor="middle" fill="#a8c5b5" font-size="12" font-family="inherit">手机 / 平板 / 桌面</text>
+            <text x="125" y="88" text-anchor="middle" fill="#5c7a6a" font-size="11" font-family="inherit">AudioWorklet · Canvas</text>
+            <text x="125" y="107" text-anchor="middle" fill="#5c7a6a" font-size="11" font-family="inherit">WASM Opus · PWA</text>
 
-            <rect
-              x="460"
-              y="15"
-              width="230"
-              height="110"
-              rx="14"
-              fill="url(#gBoxSrv2)"
-              stroke="rgba(93,173,226,0.35)"
-              stroke-width="1.5"
-            />
-            <text
-              x="575"
-              y="44"
-              text-anchor="middle"
-              fill="#5dade2"
-              font-size="15"
-              font-weight="700"
-              font-family="inherit"
-            >
-              MRRC FT-710 Server
-            </text>
-            <text
-              x="575"
-              y="66"
-              text-anchor="middle"
-              fill="#8899aa"
-              font-size="12"
-              font-family="inherit"
-            >
-              FastAPI + Uvicorn
-            </text>
-            <text
-              x="575"
-              y="88"
-              text-anchor="middle"
-              fill="#5c6370"
-              font-size="11"
-              font-family="inherit"
-            >
-              单 Python 进程
-            </text>
-            <text
-              x="575"
-              y="107"
-              text-anchor="middle"
-              fill="#5c6370"
-              font-size="11"
-              font-family="inherit"
-            >
-              Windows / macOS / Linux / RPi
-            </text>
+            <rect x="460" y="15" width="230" height="110" rx="14" fill="url(#gBoxSrv2)" stroke="rgba(0,184,48,0.35)" stroke-width="1.5" />
+            <text x="575" y="44" text-anchor="middle" fill="#00ff41" font-size="15" font-weight="700" font-family="inherit">MRRC FT-710 Server</text>
+            <text x="575" y="66" text-anchor="middle" fill="#a8c5b5" font-size="12" font-family="inherit">FastAPI + Uvicorn</text>
+            <text x="575" y="88" text-anchor="middle" fill="#5c7a6a" font-size="11" font-family="inherit">单 Python 进程</text>
+            <text x="575" y="107" text-anchor="middle" fill="#5c7a6a" font-size="11" font-family="inherit">Windows / macOS / Linux / RPi</text>
 
-            <rect
-              x="710"
-              y="30"
-              width="160"
-              height="95"
-              rx="14"
-              fill="url(#gBoxHw2)"
-              stroke="rgba(46,204,113,0.35)"
-              stroke-width="1.5"
-            />
-            <text
-              x="790"
-              y="58"
-              text-anchor="middle"
-              fill="#2ecc71"
-              font-size="14"
-              font-weight="700"
-              font-family="inherit"
-            >
-              八重洲 FT-710
-            </text>
-            <text
-              x="790"
-              y="78"
-              text-anchor="middle"
-              fill="#8899aa"
-              font-size="11"
-              font-family="inherit"
-            >
-              HF/50MHz SDR
-            </text>
-            <text
-              x="790"
-              y="96"
-              text-anchor="middle"
-              fill="#5c6370"
-              font-size="10"
-              font-family="inherit"
-            >
-              38400 baud CAT
-            </text>
-            <text
-              x="790"
-              y="112"
-              text-anchor="middle"
-              fill="#5c6370"
-              font-size="10"
-              font-family="inherit"
-            >
-              FT4222 SPI
-            </text>
+            <rect x="710" y="30" width="160" height="95" rx="14" fill="url(#gBoxHw2)" stroke="rgba(92,122,106,0.35)" stroke-width="1.5" />
+            <text x="790" y="58" text-anchor="middle" fill="#00ff41" font-size="14" font-weight="700" font-family="inherit">八重洲 FT-710</text>
+            <text x="790" y="78" text-anchor="middle" fill="#a8c5b5" font-size="11" font-family="inherit">HF/50MHz SDR</text>
+            <text x="790" y="96" text-anchor="middle" fill="#5c7a6a" font-size="10" font-family="inherit">38400 baud CAT</text>
+            <text x="790" y="112" text-anchor="middle" fill="#5c7a6a" font-size="10" font-family="inherit">FT4222 SPI</text>
 
-            <line
-              x1="240"
-              y1="70"
-              x2="460"
-              y2="70"
-              stroke="rgba(240,160,48,0.4)"
-              stroke-width="1.5"
-            />
-            <polygon
-              points="452,64 466,70 452,76"
-              fill="rgba(240,160,48,0.5)"
-            />
-            <polygon
-              points="248,64 234,70 248,76"
-              fill="rgba(240,160,48,0.5)"
-            />
-            <text
-              x="350"
-              y="62"
-              text-anchor="middle"
-              fill="#f0a030"
-              font-size="11"
-              font-weight="600"
-              font-family="inherit"
-            >
-              HTTPS / WSS
-            </text>
-            <text
-              x="350"
-              y="82"
-              text-anchor="middle"
-              fill="#8899aa"
-              font-size="10"
-              font-family="inherit"
-            >
-              4 路 WebSocket
-            </text>
+            <line x1="240" y1="70" x2="460" y2="70" stroke="rgba(0,255,65,0.4)" stroke-width="1.5" />
+            <polygon points="452,64 466,70 452,76" fill="rgba(0,255,65,0.5)" />
+            <polygon points="248,64 234,70 248,76" fill="rgba(0,255,65,0.5)" />
+            <text x="350" y="62" text-anchor="middle" fill="#00ff41" font-size="11" font-weight="600" font-family="inherit">HTTPS / WSS</text>
+            <text x="350" y="82" text-anchor="middle" fill="#a8c5b5" font-size="10" font-family="inherit">4 路 WebSocket</text>
 
-            <path
-              d="M 690 70 L 690 77 L 710 77"
-              stroke="rgba(46,204,113,0.35)"
-              stroke-width="1.5"
-              fill="none"
-            />
-            <polygon
-              points="718,73 710,77 718,81"
-              fill="rgba(46,204,113,0.45)"
-            />
-            <text
-              x="700"
-              y="135"
-              text-anchor="middle"
-              fill="#2ecc71"
-              font-size="10"
-              font-weight="600"
-              font-family="inherit"
-            >
-              USB
-            </text>
+            <path d="M 690 70 L 690 77 L 710 77" stroke="rgba(92,122,106,0.35)" stroke-width="1.5" fill="none" />
+            <polygon points="718,73 710,77 718,81" fill="rgba(92,122,106,0.45)" />
+            <text x="700" y="135" text-anchor="middle" fill="#00ff41" font-size="10" font-weight="600" font-family="inherit">USB</text>
 
             <g transform="translate(10,145)">
-              <rect
-                x="0"
-                y="0"
-                width="195"
-                height="36"
-                rx="6"
-                fill="rgba(255,255,255,0.03)"
-                stroke="rgba(255,255,255,0.05)"
-                stroke-width="1"
-              />
-              <text
-                x="8"
-                y="15"
-                fill="#f0a030"
-                font-size="9"
-                font-family="monospace"
-              >
-                /WSradio
-              </text>
-              <text
-                x="8"
-                y="29"
-                fill="#8899aa"
-                font-size="9"
-                font-family="inherit"
-              >
-                JSON · fullState + partial
-              </text>
+              <rect x="0" y="0" width="195" height="36" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+              <text x="8" y="15" fill="#00ff41" font-size="9" font-family="monospace">/WSradio</text>
+              <text x="8" y="29" fill="#a8c5b5" font-size="9" font-family="inherit">JSON · fullState + partial</text>
             </g>
             <g transform="translate(215,145)">
-              <rect
-                x="0"
-                y="0"
-                width="195"
-                height="36"
-                rx="6"
-                fill="rgba(255,255,255,0.03)"
-                stroke="rgba(255,255,255,0.05)"
-                stroke-width="1"
-              />
-              <text
-                x="8"
-                y="15"
-                fill="#2ecc71"
-                font-size="9"
-                font-family="monospace"
-              >
-                /WSaudioRX
-              </text>
-              <text
-                x="8"
-                y="29"
-                fill="#8899aa"
-                font-size="9"
-                font-family="inherit"
-              >
-                1B tag + Opus / PCM
-              </text>
+              <rect x="0" y="0" width="195" height="36" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+              <text x="8" y="15" fill="#00ff41" font-size="9" font-family="monospace">/WSaudioRX</text>
+              <text x="8" y="29" fill="#a8c5b5" font-size="9" font-family="inherit">1B tag + Opus / PCM</text>
             </g>
             <g transform="translate(430,145)">
-              <rect
-                x="0"
-                y="0"
-                width="195"
-                height="36"
-                rx="6"
-                fill="rgba(255,255,255,0.03)"
-                stroke="rgba(255,255,255,0.05)"
-                stroke-width="1"
-              />
-              <text
-                x="8"
-                y="15"
-                fill="#e67e22"
-                font-size="9"
-                font-family="monospace"
-              >
-                /WSaudioTX
-              </text>
-              <text
-                x="8"
-                y="29"
-                fill="#8899aa"
-                font-size="9"
-                font-family="inherit"
-              >
-                Mic uplink · Opus 64kbps CBR
-              </text>
+              <rect x="0" y="0" width="195" height="36" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+              <text x="8" y="15" fill="#e67e22" font-size="9" font-family="monospace">/WSaudioTX</text>
+              <text x="8" y="29" fill="#a8c5b5" font-size="9" font-family="inherit">Mic uplink · Opus 64kbps CBR</text>
             </g>
             <g transform="translate(645,145)">
-              <rect
-                x="0"
-                y="0"
-                width="195"
-                height="36"
-                rx="6"
-                fill="rgba(255,255,255,0.03)"
-                stroke="rgba(255,255,255,0.05)"
-                stroke-width="1"
-              />
-              <text
-                x="8"
-                y="15"
-                fill="#9b59b6"
-                font-size="9"
-                font-family="monospace"
-              >
-                /WSspectrum
-              </text>
-              <text
-                x="8"
-                y="29"
-                fill="#8899aa"
-                font-size="9"
-                font-family="inherit"
-              >
-                850 uint8 · ~21 fps
-              </text>
+              <rect x="0" y="0" width="195" height="36" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+              <text x="8" y="15" fill="#9b59b6" font-size="9" font-family="monospace">/WSspectrum</text>
+              <text x="8" y="29" fill="#a8c5b5" font-size="9" font-family="inherit">850 uint8 · ~21 fps</text>
             </g>
           </svg>
         </div>
@@ -923,9 +547,7 @@
             <div class="payload">频率、模式、VFO、滤波器、增益、PTT、表头</div>
           </div>
           <div class="arch-card">
-            <div class="label">
-              <i class="fas fa-chart-line"></i> FT4222 SPI Scope
-            </div>
+            <div class="label"><i class="fas fa-chart-line"></i> FT4222 SPI Scope</div>
             <div class="endpoint">scope_pipe 子进程</div>
             <div class="dir">ctypes → libft4222 + libftd2xx</div>
             <div class="payload">4096 字节数据块, 850 点 FFT 瀑布图</div>
@@ -937,77 +559,49 @@
             <div class="payload">RX 48kHz Int16 · TX 44.1kHz mono</div>
           </div>
           <div class="arch-card">
-            <div class="label">
-              <i class="fas fa-network-wired"></i> WebSocket API
-            </div>
+            <div class="label"><i class="fas fa-network-wired"></i> WebSocket API</div>
             <div class="endpoint">4 个端点 · Token 鉴权</div>
             <div class="dir">JSON 控制 + Binary 音频/频谱</div>
-            <div class="payload">
-              REST: /api/status, /api/auth, /api/mem_channels
-            </div>
+            <div class="payload">REST: /api/status, /api/auth, /api/mem_channels</div>
           </div>
         </div>
       </div>
     </section>
 
-
     <!-- 关键数字 -->
-    <section class="section" id="numbers" style="background: var(--bg-secondary)">
+    <section class="scope-section scope-section-alt" id="numbers">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">关键数字</span>
-          <h2 class="section-title">频谱、音频、串口——用数字说话</h2>
-        </div>
+        <div class="section-label">关键数字</div>
+        <h2 class="section-title">频谱、音频、串口——用数字说话</h2>
 
         <div class="perf-grid">
           <div class="perf-card">
             <div class="metric">850 点</div>
-            <div class="metric-label">
-              FFT 频谱<br /><small>每帧来自 FT4222 SPI</small>
-            </div>
+            <div class="metric-label">FFT 频谱<br /><small>每帧来自 FT4222 SPI</small></div>
           </div>
           <div class="perf-card">
             <div class="metric">~21 fps</div>
-            <div class="metric-label">
-              真实频谱帧率<br /><small>4096B 块，0xFF01EE01 同步</small>
-            </div>
+            <div class="metric-label">真实频谱帧率<br /><small>4096B 块，0xFF01EE01 同步</small></div>
           </div>
           <div class="perf-card">
             <div class="metric">120</div>
-            <div class="metric-label">
-              瀑布历史行<br /><small>历史深度</small>
-            </div>
+            <div class="metric-label">瀑布历史行<br /><small>历史深度</small></div>
           </div>
           <div class="perf-card">
             <div class="metric">48kHz</div>
-            <div class="metric-label">
-              编解码域<br /><small>Opus 64kbps CBR，比 PCM 小 12×</small>
-            </div>
+            <div class="metric-label">编解码域<br /><small>Opus 64kbps CBR，比 PCM 小 12×</small></div>
           </div>
           <div class="perf-card">
             <div class="metric">0.25s</div>
-            <div class="metric-label">
-              轮询超时上限<br /><small>PTT 绝不等待查询</small>
-            </div>
+            <div class="metric-label">轮询超时上限<br /><small>PTT 绝不等待查询</small></div>
           </div>
           <div class="perf-card">
-            <div class="metric">409</div>
-            <div class="metric-label">
-              无硬件依赖测试<br /><small>每次构建全绿</small>
-            </div>
+            <div class="metric">439</div>
+            <div class="metric-label">无硬件依赖测试<br /><small>每次构建全绿</small></div>
           </div>
         </div>
 
-        <h3
-          style="
-            text-align: center;
-            color: var(--text-primary);
-            margin-top: 3rem;
-            margin-bottom: 1.5rem;
-          "
-        >
-          技术栈
-        </h3>
+        <h3 style="text-align: center; color: var(--scope-text); margin-top: 3rem; margin-bottom: 1.5rem">技术栈</h3>
         <div class="tech-stack">
           <span class="tech-tag">FastAPI + Uvicorn</span>
           <span class="tech-tag">asyncio</span>
@@ -1024,19 +618,17 @@
     </section>
 
     <!-- iOS 应用 -->
-    <section class="section" id="ios" style="background: var(--bg-primary)">
+    <section class="scope-section" id="ios">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">iOS 应用</span>
-          <h2 class="section-title">原生 iPhone 客户端</h2>
-          <p class="section-subtitle">
-            SwiftUI 配套应用（iOS 17+）——与浏览器共用同一套 4 通道
-            WebSocket 协议，为单手移动操作优化。
-          </p>
-        </div>
+        <div class="section-label">iOS 应用</div>
+        <h2 class="section-title">原生 iPhone 客户端</h2>
+        <p class="section-subtitle">
+          SwiftUI 配套应用（iOS 17+）——与浏览器共用同一套 4 通道
+          WebSocket 协议，为单手移动操作优化。
+        </p>
 
-        <div class="features-grid">
-          <div class="feature-card animate">
+        <div class="scope-card-grid">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-broadcast-tower"></i></div>
             <h3>完整电台控制</h3>
             <p>
@@ -1050,7 +642,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-water"></i></div>
             <h3>瀑布图 + 仪表</h3>
             <p>
@@ -1059,11 +651,11 @@
             </p>
             <ul>
               <li>与浏览器相同的二进制频谱帧</li>
-              <li>深琥珀主题，横竖屏皆宜</li>
+              <li>横竖屏皆宜</li>
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-microphone"></i></div>
             <h3>Opus 语音收发</h3>
             <p>
@@ -1077,20 +669,12 @@
           </div>
         </div>
 
-        <div
-          style="
-            background: rgba(230, 126, 34, 0.08);
-            border: 1px solid rgba(230, 126, 34, 0.4);
-            border-radius: 12px;
-            padding: 1.25rem 1.5rem;
-            margin-top: 2rem;
-          "
-        >
-          <p style="color: var(--text-primary); margin: 0 0 0.5rem">
+        <div class="callout callout-warn" style="margin-top: 2rem">
+          <p style="color: var(--scope-text); margin: 0 0 0.5rem">
             <i class="fas fa-triangle-exclamation" style="color: #e67e22"></i>
             <strong>早期版本——需从源码构建</strong>
           </p>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0">
+          <p style="color: var(--scope-text-muted); font-size: 0.9rem; margin: 0">
             需要实体 iPhone（模拟器不支持——内置 libopus 仅限 arm64 真机）、
             iOS 17+、Xcode 15 + XcodeGen，以及启用 TLS 的服务端。2026-07-20
             审计发现的 P0 PTT 安全问题已解决——TX 上行属主跟随实际按键的
@@ -1101,7 +685,7 @@
         <div style="text-align: center; margin-top: 2rem">
           <a
             href="https://github.com/cheenle/mrrc_ft710/tree/main/FT710Mobile"
-            class="btn btn-secondary btn-large"
+            class="scope-btn"
             target="_blank"
             rel="noopener"
           >
@@ -1112,59 +696,48 @@
     </section>
 
     <!-- SDD 文档 -->
-    <section class="section" id="sdd" style="background: var(--bg-secondary)">
+    <section class="scope-section scope-section-alt" id="sdd">
       <div class="container" style="text-align: center">
-        <div class="section-header">
-          <span class="section-label">文档</span>
-          <h2 class="section-title">软件设计描述（SDD）</h2>
-          <p class="section-subtitle">
-            IBM TeamSD 方法论 &middot; 15 章 &middot;
-            <strong>V2.9</strong> &middot; 架构决策、组件模型、PTT 安全与
-            完整版本历史。
-          </p>
-        </div>
-        <div
-          style="
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-          "
-        >
-          <a href="../sdd.html" class="btn btn-primary btn-large">
-            <i class="fas fa-book"></i> 浏览 SDD
-          </a>
-          <a href="../sdd/index.html" class="btn btn-secondary btn-large">
-            <i class="fas fa-list"></i> 全部章节
-          </a>
+        <div class="section-label">文档</div>
+        <h2 class="section-title">软件设计描述（SDD）</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto">
+          IBM TeamSD 方法论 · 15 章 ·
+          <strong>V2.9</strong> · 架构决策、组件模型、PTT 安全与
+          完整版本历史。
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap">
+          <a href="../sdd.html" class="scope-btn scope-btn-primary"><i class="fas fa-book"></i> 浏览 SDD</a>
+          <a href="../sdd/index.html" class="scope-btn"><i class="fas fa-list"></i> 全部章节</a>
         </div>
         <div class="tech-stack" style="margin-top: 1.5rem">
-          <span class="tech-tag"
-            ><i class="fas fa-check-circle" style="color: var(--accent)"></i>
-            AD-001&ndash;015</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-check-circle" style="color: var(--accent)"></i> 65
-            项 NFR</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-check-circle" style="color: var(--accent)"></i> 8
-            个用例</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-check-circle" style="color: var(--accent)"></i>
-            7 层 PTT 安全</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-check-circle" style="color: var(--accent)"></i>
-            可行性评估</span
-          >
+          <span class="tech-tag"><i class="fas fa-check-circle" style="color: var(--scope-primary)"></i> AD-001–015</span>
+          <span class="tech-tag"><i class="fas fa-check-circle" style="color: var(--scope-primary)"></i> 65 项 NFR</span>
+          <span class="tech-tag"><i class="fas fa-check-circle" style="color: var(--scope-primary)"></i> 8 个用例</span>
+          <span class="tech-tag"><i class="fas fa-check-circle" style="color: var(--scope-primary)"></i> 7 层 PTT 安全</span>
+          <span class="tech-tag"><i class="fas fa-check-circle" style="color: var(--scope-primary)"></i> 可行性评估</span>
         </div>
       </div>
     </section>
 
+    <!-- 社区 -->
+    <section class="scope-section" id="community">
+      <div class="container" style="text-align: center">
+        <div class="section-label">社区</div>
+        <h2 class="section-title">加入讨论</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto">
+          微信扫码加入 MRRC-HAM 同好群。
+        </p>
+        <div class="scope-card" style="display: inline-block; padding: 1.25rem; max-width: 280px">
+          <img src="../images/qr-wechat-group.jpg" alt="MRRC-HAM 同好群微信二维码" style="border-radius: var(--scope-radius)" />
+        </div>
+        <p style="color: var(--scope-text-muted); font-size: 0.85rem; margin-top: 1rem">
+          该二维码 7 天内（8 月 29 日前）有效，重新进入将更新。
+        </p>
+      </div>
+    </section>
+
     <!-- 页脚 -->
-    <footer class="footer">
+    <footer class="scope-footer">
       <div class="container">
         <div class="footer-grid">
           <div class="footer-section">
@@ -1183,49 +756,28 @@
               <li><a href="#download">下载</a></li>
               <li><a href="#architecture">系统架构</a></li>
               <li><a href="#start">快速上手</a></li>
+              <li><a href="../index.html">English</a></li>
             </ul>
           </div>
           <div class="footer-section">
             <h4>资源</h4>
             <ul>
-              <li>
-                <a href="../downloads/MRRC-FT710-Setup.exe"
-                  ><i class="fab fa-windows"></i> Windows 安装包 v1.8.0</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/cheenle/mrrc_ft710"
-                  target="_blank"
-                  rel="noopener"
-                  >GitHub</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/cheenle/mrrc_ft710/blob/main/README.md"
-                  target="_blank"
-                  rel="noopener"
-                  >README</a
-                >
-              </li>
+              <li><a href="../downloads/MRRC-FT710-Setup.exe"><i class="fab fa-windows"></i> Windows 安装包 v1.8.0</a></li>
+              <li><a href="https://github.com/cheenle/mrrc_ft710" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/cheenle/mrrc_ft710/blob/main/README.md" target="_blank" rel="noopener">README</a></li>
               <li><a href="../sdd.html">SDD 文档</a></li>
-              <li>
-                <a
-                  href="https://github.com/cheenle/mrrc_ft710/tree/main/SDD"
-                  target="_blank"
-                  rel="noopener"
-                  >SDD 源码</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/cheenle/mrrc_ft710/blob/main/LICENSE"
-                  target="_blank"
-                  rel="noopener"
-                  >GPLv3 许可证</a
-                >
-              </li>
+              <li><a href="https://github.com/cheenle/mrrc_ft710/tree/main/SDD" target="_blank" rel="noopener">SDD 源码</a></li>
+              <li><a href="https://github.com/cheenle/mrrc_ft710/blob/main/LICENSE" target="_blank" rel="noopener">GPLv3 许可证</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>VLSC 项目</h4>
+            <ul>
+              <li><a href="/mrrc_modern/">MRRC Modern</a></li>
+              <li><a href="/efhw/">EFHW Tuner</a></li>
+              <li><a href="/mrrc_ft8/">MRRC FT-8</a></li>
+              <li><a href="/sunmrrc/">SunMRRC</a></li>
+              <li><a href="/sunsdrmobile/">SunsdrMobile</a></li>
             </ul>
           </div>
         </div>
@@ -1233,31 +785,12 @@
           <p>
             &copy; 2026 MRRC FT-710 项目。基于 GPLv3 许可证开源。 ·
             FT-710 与 Yaesu 是
-            <a href="https://www.yaesu.com/" style="color: var(--accent)"
-              >八重洲株式会社</a
-            >的商标。
+            <a href="https://www.yaesu.com/" target="_blank" rel="noopener">八重洲株式会社</a>的商标。
           </p>
         </div>
       </div>
     </footer>
 
-    <script>
-      function toggleMobileMenu() {
-        document.querySelector(".nav-links").classList.toggle("active");
-      }
-      document.querySelectorAll('a[href^="#"]').forEach((a) => {
-        a.addEventListener("click", function (e) {
-          e.preventDefault();
-          const t = document.querySelector(this.getAttribute("href"));
-          if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      });
-      const nav = document.querySelector(".navbar");
-      window.addEventListener("scroll", () => {
-        nav.style.background =
-          window.scrollY > 50 ? "rgba(10,10,10,0.98)" : "rgba(10,10,10,0.92)";
-      });
-    </script>
-    <script src="../js/global-nav.js?v=2" defer data-gn="1"></script>
+    <script src="../js/scope.js?v=1" defer></script>
   </body>
 </html>

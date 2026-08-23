@@ -12,20 +12,19 @@
       content="FT-710, Yaesu FT-710, SCU-LAN10 replacement, remote radio control, FT4222 SPI, waterfall spectrum, HAM radio, Opus audio, WebSocket CAT"
     />
     <meta name="author" content="BG1SB" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#050a08" />
 
     <title>MRRC FT-710 — Software SCU-LAN10 Replacement</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/octen.css?v=4" />
-    <link rel="stylesheet" href="css/sunsdrmobile.css?v=1" />
-    <link rel="stylesheet" href="css/ft710.css" />
+    <link rel="stylesheet" href="css/scope.css?v=1" />
+    <link rel="stylesheet" href="css/mrrc_ft710.scope.css?v=1" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
@@ -34,56 +33,52 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23f0a030' width='100' height='100' rx='20'/><text y='.9em' x='50%' text-anchor='middle' font-size='60'>📻</text></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2300ff41' width='100' height='100' rx='20'/><text y='.9em' x='50%' text-anchor='middle' font-size='60'>📻</text></svg>"
     />
   </head>
-  <body data-site="mrrc_ft710">
-    <nav class="navbar">
-      <div class="container navbar-content">
-        <a href="#" class="logo">
-          <span class="logo-icon"><i class="fas fa-microchip"></i></span>
-          <span>MRRC FT<span style="color: var(--accent)">‑710</span></span>
+  <body data-site="mrrc_ft710" class="fx-grid">
+    <nav class="scope-site-nav">
+      <div class="container scope-site-nav-inner">
+        <a href="#" class="scope-site-brand fx-glow">
+          <i class="fas fa-microchip"></i>
+          <span>MRRC FT<span style="color: var(--scope-primary)">-710</span></span>
         </a>
-        <ul class="nav-links">
+        <ul class="scope-site-nav-links">
           <li><a href="#video">Video</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="#download">Download</a></li>
           <li><a href="#start">Quick Start</a></li>
           <li><a href="#architecture">Architecture</a></li>
           <li><a href="#ios">iOS App</a></li>
-          <li><a href="guide.html">操作指南</a></li>
+          <li><a href="guide.html">Guide</a></li>
           <li><a href="sdd.html">SDD</a></li>
           <li><a href="fde.html">FDE</a></li>
+          <li><a href="/mrrc_modern/">Modern</a></li>
           <li>
             <a
               href="https://github.com/cheenle/mrrc_ft710"
               target="_blank"
               rel="noopener"
             >
-              <i class="fab fa-github"></i> GitHub
+              <i class="fab fa-github"></i>
             </a>
           </li>
         </ul>
-        <div class="nav-actions">
-          <a href="zh/index.html" class="lang-btn">中文</a>
-          <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
-            <i class="fas fa-bars"></i>
-          </button>
+        <div class="scope-site-nav-actions">
+          <a href="zh/index.html" class="scope-btn" style="padding:0.4rem 0.8rem;font-size:0.75rem;">中文</a>
+          <button class="scope-site-nav-toggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
         </div>
       </div>
     </nav>
 
-    <section class="hero">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <i class="fas fa-check-circle"></i>
-          <span>v1.8.0 · Stable</span>
-        </div>
-        <h1 class="hero-title">
+    <section class="scope-hero">
+      <div class="container">
+        <div class="section-label">v1.8.0 · Stable</div>
+        <h1 class="fx-glow">
           One USB Cable<br />
-          <span class="gradient">Any Device</span>
+          Any Device
         </h1>
-        <p class="hero-subtitle">
+        <p>
           Software SCU-LAN10 replacement for the Yaesu FT-710 HF/50MHz
           transceiver. Real-time FFT spectrum plot + waterfall via FT4222 SPI,
           bidirectional Opus 48kHz audio, full CAT control over 4 WebSocket
@@ -92,16 +87,16 @@
         <div class="hero-actions">
           <a
             href="downloads/MRRC-FT710-Setup.exe"
-            class="btn btn-primary btn-large"
+            class="scope-btn scope-btn-primary"
           >
             <i class="fab fa-windows"></i> Windows Installer v1.8.0
           </a>
-          <a href="#features" class="btn btn-secondary btn-large">
+          <a href="#features" class="scope-btn">
             <i class="fas fa-arrow-down"></i> Explore Features
           </a>
           <a
             href="https://github.com/cheenle/mrrc_ft710"
-            class="btn btn-secondary btn-large"
+            class="scope-btn"
             target="_blank"
             rel="noopener"
           >
@@ -112,10 +107,7 @@
     </section>
 
     <!-- Screenshot -->
-    <section
-      class="section"
-      style="background: var(--bg-primary); padding: 2rem 0"
-    >
+    <section class="scope-section" style="padding: 2rem 0">
       <div class="container" style="text-align: center">
         <img
           src="images/IMG_8888.PNG"
@@ -123,38 +115,26 @@
           style="
             max-width: 360px;
             width: 100%;
-            border-radius: 14px;
+            border-radius: var(--scope-radius);
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
           "
           loading="lazy"
         />
-        <p
-          style="
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            margin-top: 0.75rem;
-          "
-        >
+        <p style="color: var(--scope-text-muted); font-size: 0.8rem; margin-top: 0.75rem">
           FT-710 Web Control — FFT spectrum plot + waterfall on iPhone
         </p>
       </div>
     </section>
 
     <!-- Promo Video -->
-    <section
-      class="section"
-      id="video"
-      style="background: var(--bg-primary)"
-    >
+    <section class="scope-section scope-section-alt" id="video">
       <div class="container" style="text-align: center">
-        <div class="section-header">
-          <span class="section-label">Video</span>
-          <h2 class="section-title">Watch the Intro</h2>
-          <p class="section-subtitle">
-            A two-minute product tour of FT-710 Web Control (Chinese narration
-            and subtitles).
-          </p>
-        </div>
+        <div class="section-label">Video</div>
+        <h2 class="section-title">Watch the Intro</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto">
+          A two-minute product tour of FT-710 Web Control (Chinese narration
+          and subtitles).
+        </p>
         <video
           controls
           preload="none"
@@ -162,7 +142,7 @@
           style="
             max-width: 960px;
             width: 100%;
-            border-radius: 14px;
+            border-radius: var(--scope-radius);
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
           "
         >
@@ -173,24 +153,18 @@
     </section>
 
     <!-- Features -->
-    <section
-      class="section"
-      id="features"
-      style="background: var(--bg-secondary)"
-    >
+    <section class="scope-section" id="features">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">Features</span>
-          <h2 class="section-title">Complete FT-710 Remote Control</h2>
-          <p class="section-subtitle">
-            Real FT4222 SPI spectrum, bidirectional Opus audio, full CAT control
-            and multi-layer PTT safety — everything built specifically for the
-            FT-710, no middleware anywhere.
-          </p>
-        </div>
+        <div class="section-label">Features</div>
+        <h2 class="section-title">Complete FT-710 Remote Control</h2>
+        <p class="section-subtitle">
+          Real FT4222 SPI spectrum, bidirectional Opus audio, full CAT control
+          and multi-layer PTT safety — everything built specifically for the
+          FT-710, no middleware anywhere.
+        </p>
 
-        <div class="features-grid">
-          <div class="feature-card animate">
+        <div class="scope-card-grid scope-reveal">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-chart-bar"></i></div>
             <h3>Real FT4222 SPI Spectrum</h3>
             <p>
@@ -207,7 +181,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-wave-square"></i></div>
             <h3>FFT Plot + Waterfall</h3>
             <p>
@@ -222,7 +196,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-headphones"></i></div>
             <h3>Bidirectional Opus Audio</h3>
             <p>
@@ -239,7 +213,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-sliders-h"></i></div>
             <h3>Full CAT Control</h3>
             <p>
@@ -254,7 +228,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-code-branch"></i></div>
             <h3>Adaptive 7-Task Polling</h3>
             <p>
@@ -269,7 +243,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-gauge-high"></i></div>
             <h3>Meters &amp; Memory Channels</h3>
             <p>
@@ -283,7 +257,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-tower-broadcast"></i></div>
             <h3>ATR1000 Tuner Linkage</h3>
             <p>
@@ -297,7 +271,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-shield-halved"></i></div>
             <h3>Multi-Layer PTT Safety</h3>
             <p>
@@ -313,7 +287,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-mobile-alt"></i></div>
             <h3>Mobile-First UI</h3>
             <p>
@@ -332,42 +306,30 @@
     </section>
 
     <!-- Download -->
-    <section
-      class="section"
-      id="download"
-      style="background: var(--bg-primary)"
-    >
+    <section class="scope-section scope-section-alt" id="download">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">Download</span>
-          <h2 class="section-title">Windows Desktop Installer</h2>
-          <p class="section-subtitle">
-            Windows 11/12 x64 — embedded Python 3.12 runtime, no manual Python
-            install. Start Menu launcher with per-user config in %LOCALAPPDATA%.
-          </p>
-        </div>
+        <div class="section-label">Download</div>
+        <h2 class="section-title">Windows Desktop Installer</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto; text-align: center">
+          Windows 11/12 x64 — embedded Python 3.12 runtime, no manual Python
+          install. Start Menu launcher with per-user config in %LOCALAPPDATA%.
+        </p>
 
         <div
-          style="
-            background: var(--bg-secondary);
-            border: 1px solid var(--accent);
-            border-radius: 14px;
-            padding: 1.75rem 2rem;
-            max-width: 720px;
-            margin: 0 auto;
-          "
+          class="scope-card"
+          style="max-width: 720px; margin: 0 auto; border-color: var(--scope-primary)"
         >
           <p style="margin: 0 0 0.25rem; font-size: 1.15rem">
-            <i class="fab fa-windows" style="color: var(--accent)"></i>
+            <i class="fab fa-windows" style="color: var(--scope-primary)"></i>
             <strong> MRRC-FT710-Setup.exe — v1.8.0 Stable</strong>
           </p>
-          <p style="color: var(--text-muted); margin: 0 0 1rem">
+          <p style="color: var(--scope-text-muted); margin: 0 0 1rem">
             35.2 MB · x64<br />
-            <code style="font-size: 0.76rem"
+            <code class="scope-code" style="font-size: 0.76rem"
               >SHA-256: 36a48a5f3f325d112937751bddcdebc581039d0484a40c95c1b00fd4bcc170ea</code
             >
           </p>
-          <p style="color: var(--text-muted); margin: 0 0 1.25rem">
+          <p style="color: var(--scope-text-muted); margin: 0 0 1.25rem">
             v1.8.0 Stable keeps browser/Opus audio at 48 kHz and always converts
             each 960-sample TX frame to 882 samples at the FT-710's fixed 44.1
             kHz device boundary, including after PortAudio reinitialization.
@@ -381,19 +343,19 @@
           >
             <a
               href="downloads/MRRC-FT710-Setup.exe"
-              class="btn btn-primary btn-large"
+              class="scope-btn scope-btn-primary"
             >
               <i class="fab fa-windows"></i> Download for Windows
             </a>
             <a
               href="downloads/MRRC-FT710-v1.8.0-Windows-x64-Setup.exe"
-              class="btn btn-secondary btn-large"
+              class="scope-btn"
             >
               <i class="fas fa-fingerprint"></i> Versioned v1.8.0
             </a>
             <a
               href="https://github.com/cheenle/mrrc_ft710/releases"
-              class="btn btn-secondary btn-large"
+              class="scope-btn"
               target="_blank"
               rel="noopener"
             >
@@ -404,7 +366,7 @@
         <p
           style="
             text-align: center;
-            color: var(--text-muted);
+            color: var(--scope-text-muted);
             font-size: 0.85rem;
             margin-top: 1.25rem;
           "
@@ -417,37 +379,26 @@
     </section>
 
     <!-- Quick Start -->
-    <section class="section" id="start" style="background: var(--bg-secondary)">
+    <section class="scope-section" id="start">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">Quick Start</span>
-          <h2 class="section-title">Up and Running in 5 Minutes</h2>
-          <p class="section-subtitle">
-            Windows users take the installer track; macOS / Linux / Raspberry Pi
-            run from source. Both end at the same browser UI.
-          </p>
-        </div>
+        <div class="section-label">Quick Start</div>
+        <h2 class="section-title">Up and Running in 5 Minutes</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto; text-align: center">
+          Windows users take the installer track; macOS / Linux / Raspberry Pi
+          run from source. Both end at the same browser UI.
+        </p>
 
-        <h3
-          style="
-            color: var(--text-primary);
-            margin-bottom: 1rem;
-            text-align: center;
-          "
-        >
-          <i class="fab fa-windows" style="color: var(--accent)"></i> Track A —
-          Windows Installer
+        <h3 style="color: var(--scope-text); margin-bottom: 1rem; text-align: center">
+          <i class="fab fa-windows" style="color: var(--scope-primary)"></i> Track A — Windows Installer
         </h3>
-        <div class="steps" style="margin-bottom: 2.5rem">
+        <div class="steps-grid" style="margin-bottom: 2.5rem">
           <div class="step">
             <h4>1 · Install Drivers</h4>
             <p>
               Silicon Labs CP210x VCP driver for the FT-710 Enhanced COM Port.
               FTDI D2XX only if you want FT4222 true spectrum.
             </p>
-            <code
-              >Device Manager → Ports (COM &amp; LPT) → Enhanced COM Port</code
-            >
+            <code>Device Manager → Ports (COM &amp; LPT) → Enhanced COM Port</code>
           </div>
           <div class="step">
             <h4>2 · Run the Installer</h4>
@@ -475,17 +426,10 @@
           </div>
         </div>
 
-        <h3
-          style="
-            color: var(--text-primary);
-            margin-bottom: 1rem;
-            text-align: center;
-          "
-        >
-          <i class="fas fa-terminal" style="color: var(--accent)"></i> Track B —
-          From Source (macOS / Linux / RPi)
+        <h3 style="color: var(--scope-text); margin-bottom: 1rem; text-align: center">
+          <i class="fas fa-terminal" style="color: var(--scope-primary)"></i> Track B — From Source (macOS / Linux / RPi)
         </h3>
-        <div class="steps">
+        <div class="steps-grid">
           <div class="step">
             <h4>1 · Clone the Repository</h4>
             <p>Get the latest code from GitHub</p>
@@ -501,9 +445,7 @@
             <p>
               Set the serial port and launch — auto-detects FT-710 USB devices
             </p>
-            <code
-              >FT710_SERIAL_PORT=/dev/cu.usbserial-XXXX python server.py</code
-            >
+            <code>FT710_SERIAL_PORT=/dev/cu.usbserial-XXXX python server.py</code>
           </div>
           <div class="step">
             <h4>4 · Open Your Browser</h4>
@@ -518,46 +460,20 @@
     </section>
 
     <!-- Requirements -->
-    <section
-      class="section"
-      id="requirements"
-      style="background: var(--bg-primary)"
-    >
+    <section class="scope-section scope-section-alt" id="requirements">
       <div class="container" style="text-align: center">
-        <div class="section-header">
-          <span class="section-label">Requirements</span>
-          <h2 class="section-title">What You Need</h2>
-        </div>
+        <div class="section-label">Requirements</div>
+        <h2 class="section-title">What You Need</h2>
         <div class="tech-stack" style="margin-bottom: 0">
-          <span class="tech-tag"
-            ><i class="fas fa-microchip"></i> Yaesu FT-710</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-usb"></i> USB Cable (A→B or C→B)</span
-          >
-          <span class="tech-tag"
-            ><i class="fab fa-windows"></i> Windows Installer (bundled Python)</span
-          >
-          <span class="tech-tag"
-            ><i class="fab fa-python"></i> or Python 3.12+ from source</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-server"></i> Windows / macOS / Linux / RPi</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-globe"></i> Modern Browser</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-microchip"></i> FTDI libs (for scope)</span
-          >
+          <span class="tech-tag"><i class="fas fa-microchip"></i> Yaesu FT-710</span>
+          <span class="tech-tag"><i class="fas fa-usb"></i> USB Cable (A→B or C→B)</span>
+          <span class="tech-tag"><i class="fab fa-windows"></i> Windows Installer (bundled Python)</span>
+          <span class="tech-tag"><i class="fab fa-python"></i> or Python 3.12+ from source</span>
+          <span class="tech-tag"><i class="fas fa-server"></i> Windows / macOS / Linux / RPi</span>
+          <span class="tech-tag"><i class="fas fa-globe"></i> Modern Browser</span>
+          <span class="tech-tag"><i class="fas fa-microchip"></i> FTDI libs (for scope)</span>
         </div>
-        <p
-          style="
-            color: var(--text-muted);
-            margin-top: 1.5rem;
-            font-size: 0.85rem;
-          "
-        >
+        <p style="color: var(--scope-text-muted); margin-top: 1.5rem; font-size: 0.85rem">
           For real FT4222 SPI spectrum data, install libft4222 + libftd2xx from
           the wfview app bundle or FTDI website. CAT control and audio work
           without any FTDI libraries.
@@ -566,373 +482,79 @@
     </section>
 
     <!-- Architecture -->
-    <section
-      class="section"
-      id="architecture"
-      style="background: var(--bg-primary)"
-    >
+    <section class="scope-section" id="architecture">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">Architecture</span>
-          <h2 class="section-title">One Process, Three USB Channels</h2>
-          <p class="section-subtitle">
-            4 WebSocket connections, zero external middleware, built entirely on
-            Python async frameworks.
-          </p>
-        </div>
+        <div class="section-label">Architecture</div>
+        <h2 class="section-title">One Process, Three USB Channels</h2>
+        <p class="section-subtitle">
+          4 WebSocket connections, zero external middleware, built entirely on
+          Python async frameworks.
+        </p>
 
         <div class="arch-diagram">
-          <svg viewBox="0 0 880 200" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 880 200" xmlns="http://www.w3.org/2000/svg" style="min-width: 880px">
             <defs>
               <linearGradient id="gBoxApp" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="rgba(240,160,48,0.08)" />
-                <stop offset="100%" stop-color="rgba(240,160,48,0.02)" />
+                <stop offset="0%" stop-color="rgba(0,255,65,0.08)" />
+                <stop offset="100%" stop-color="rgba(0,255,65,0.02)" />
               </linearGradient>
               <linearGradient id="gBoxSrv" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="rgba(93,173,226,0.08)" />
-                <stop offset="100%" stop-color="rgba(93,173,226,0.02)" />
+                <stop offset="0%" stop-color="rgba(0,184,48,0.08)" />
+                <stop offset="100%" stop-color="rgba(0,184,48,0.02)" />
               </linearGradient>
               <linearGradient id="gBoxHw" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="rgba(46,204,113,0.08)" />
-                <stop offset="100%" stop-color="rgba(46,204,113,0.02)" />
+                <stop offset="0%" stop-color="rgba(92,122,106,0.08)" />
+                <stop offset="100%" stop-color="rgba(92,122,106,0.02)" />
               </linearGradient>
             </defs>
 
-            <rect
-              x="10"
-              y="15"
-              width="230"
-              height="110"
-              rx="14"
-              fill="url(#gBoxApp)"
-              stroke="rgba(240,160,48,0.35)"
-              stroke-width="1.5"
-            />
-            <text
-              x="125"
-              y="44"
-              text-anchor="middle"
-              fill="#f0a030"
-              font-size="15"
-              font-weight="700"
-              font-family="inherit"
-            >
-              Browser
-            </text>
-            <text
-              x="125"
-              y="66"
-              text-anchor="middle"
-              fill="#8899aa"
-              font-size="12"
-              font-family="inherit"
-            >
-              Phone / Tablet / Desktop
-            </text>
-            <text
-              x="125"
-              y="88"
-              text-anchor="middle"
-              fill="#5c6370"
-              font-size="11"
-              font-family="inherit"
-            >
-              AudioWorklet · Canvas
-            </text>
-            <text
-              x="125"
-              y="107"
-              text-anchor="middle"
-              fill="#5c6370"
-              font-size="11"
-              font-family="inherit"
-            >
-              WASM Opus · PWA
-            </text>
+            <rect x="10" y="15" width="230" height="110" rx="14" fill="url(#gBoxApp)" stroke="rgba(0,255,65,0.35)" stroke-width="1.5" />
+            <text x="125" y="44" text-anchor="middle" fill="#00ff41" font-size="15" font-weight="700" font-family="inherit">Browser</text>
+            <text x="125" y="66" text-anchor="middle" fill="#a8c5b5" font-size="12" font-family="inherit">Phone / Tablet / Desktop</text>
+            <text x="125" y="88" text-anchor="middle" fill="#5c7a6a" font-size="11" font-family="inherit">AudioWorklet · Canvas</text>
+            <text x="125" y="107" text-anchor="middle" fill="#5c7a6a" font-size="11" font-family="inherit">WASM Opus · PWA</text>
 
-            <rect
-              x="460"
-              y="15"
-              width="230"
-              height="110"
-              rx="14"
-              fill="url(#gBoxSrv)"
-              stroke="rgba(93,173,226,0.35)"
-              stroke-width="1.5"
-            />
-            <text
-              x="575"
-              y="44"
-              text-anchor="middle"
-              fill="#5dade2"
-              font-size="15"
-              font-weight="700"
-              font-family="inherit"
-            >
-              MRRC FT-710 Server
-            </text>
-            <text
-              x="575"
-              y="66"
-              text-anchor="middle"
-              fill="#8899aa"
-              font-size="12"
-              font-family="inherit"
-            >
-              FastAPI + Uvicorn
-            </text>
-            <text
-              x="575"
-              y="88"
-              text-anchor="middle"
-              fill="#5c6370"
-              font-size="11"
-              font-family="inherit"
-            >
-              Single Python process
-            </text>
-            <text
-              x="575"
-              y="107"
-              text-anchor="middle"
-              fill="#5c6370"
-              font-size="11"
-              font-family="inherit"
-            >
-              Windows / macOS / Linux / RPi
-            </text>
+            <rect x="460" y="15" width="230" height="110" rx="14" fill="url(#gBoxSrv)" stroke="rgba(0,184,48,0.35)" stroke-width="1.5" />
+            <text x="575" y="44" text-anchor="middle" fill="#00ff41" font-size="15" font-weight="700" font-family="inherit">MRRC FT-710 Server</text>
+            <text x="575" y="66" text-anchor="middle" fill="#a8c5b5" font-size="12" font-family="inherit">FastAPI + Uvicorn</text>
+            <text x="575" y="88" text-anchor="middle" fill="#5c7a6a" font-size="11" font-family="inherit">Single Python process</text>
+            <text x="575" y="107" text-anchor="middle" fill="#5c7a6a" font-size="11" font-family="inherit">Windows / macOS / Linux / RPi</text>
 
-            <rect
-              x="710"
-              y="30"
-              width="160"
-              height="95"
-              rx="14"
-              fill="url(#gBoxHw)"
-              stroke="rgba(46,204,113,0.35)"
-              stroke-width="1.5"
-            />
-            <text
-              x="790"
-              y="58"
-              text-anchor="middle"
-              fill="#2ecc71"
-              font-size="14"
-              font-weight="700"
-              font-family="inherit"
-            >
-              Yaesu FT-710
-            </text>
-            <text
-              x="790"
-              y="78"
-              text-anchor="middle"
-              fill="#8899aa"
-              font-size="11"
-              font-family="inherit"
-            >
-              HF/50MHz SDR
-            </text>
-            <text
-              x="790"
-              y="96"
-              text-anchor="middle"
-              fill="#5c6370"
-              font-size="10"
-              font-family="inherit"
-            >
-              38400 baud CAT
-            </text>
-            <text
-              x="790"
-              y="112"
-              text-anchor="middle"
-              fill="#5c6370"
-              font-size="10"
-              font-family="inherit"
-            >
-              FT4222 SPI
-            </text>
+            <rect x="710" y="30" width="160" height="95" rx="14" fill="url(#gBoxHw)" stroke="rgba(92,122,106,0.35)" stroke-width="1.5" />
+            <text x="790" y="58" text-anchor="middle" fill="#00ff41" font-size="14" font-weight="700" font-family="inherit">Yaesu FT-710</text>
+            <text x="790" y="78" text-anchor="middle" fill="#a8c5b5" font-size="11" font-family="inherit">HF/50MHz SDR</text>
+            <text x="790" y="96" text-anchor="middle" fill="#5c7a6a" font-size="10" font-family="inherit">38400 baud CAT</text>
+            <text x="790" y="112" text-anchor="middle" fill="#5c7a6a" font-size="10" font-family="inherit">FT4222 SPI</text>
 
-            <line
-              x1="240"
-              y1="70"
-              x2="460"
-              y2="70"
-              stroke="rgba(240,160,48,0.4)"
-              stroke-width="1.5"
-            />
-            <polygon
-              points="452,64 466,70 452,76"
-              fill="rgba(240,160,48,0.5)"
-            />
-            <polygon
-              points="248,64 234,70 248,76"
-              fill="rgba(240,160,48,0.5)"
-            />
-            <text
-              x="350"
-              y="62"
-              text-anchor="middle"
-              fill="#f0a030"
-              font-size="11"
-              font-weight="600"
-              font-family="inherit"
-            >
-              HTTPS / WSS
-            </text>
-            <text
-              x="350"
-              y="82"
-              text-anchor="middle"
-              fill="#8899aa"
-              font-size="10"
-              font-family="inherit"
-            >
-              4 WebSocket links
-            </text>
+            <line x1="240" y1="70" x2="460" y2="70" stroke="rgba(0,255,65,0.4)" stroke-width="1.5" />
+            <polygon points="452,64 466,70 452,76" fill="rgba(0,255,65,0.5)" />
+            <polygon points="248,64 234,70 248,76" fill="rgba(0,255,65,0.5)" />
+            <text x="350" y="62" text-anchor="middle" fill="#00ff41" font-size="11" font-weight="600" font-family="inherit">HTTPS / WSS</text>
+            <text x="350" y="82" text-anchor="middle" fill="#a8c5b5" font-size="10" font-family="inherit">4 WebSocket links</text>
 
-            <path
-              d="M 690 70 L 690 77 L 710 77"
-              stroke="rgba(46,204,113,0.35)"
-              stroke-width="1.5"
-              fill="none"
-            />
-            <polygon
-              points="718,73 710,77 718,81"
-              fill="rgba(46,204,113,0.45)"
-            />
-            <text
-              x="700"
-              y="135"
-              text-anchor="middle"
-              fill="#2ecc71"
-              font-size="10"
-              font-weight="600"
-              font-family="inherit"
-            >
-              USB
-            </text>
+            <path d="M 690 70 L 690 77 L 710 77" stroke="rgba(92,122,106,0.35)" stroke-width="1.5" fill="none" />
+            <polygon points="718,73 710,77 718,81" fill="rgba(92,122,106,0.45)" />
+            <text x="700" y="135" text-anchor="middle" fill="#00ff41" font-size="10" font-weight="600" font-family="inherit">USB</text>
 
             <g transform="translate(10,145)">
-              <rect
-                x="0"
-                y="0"
-                width="195"
-                height="36"
-                rx="6"
-                fill="rgba(255,255,255,0.03)"
-                stroke="rgba(255,255,255,0.05)"
-                stroke-width="1"
-              />
-              <text
-                x="8"
-                y="15"
-                fill="#f0a030"
-                font-size="9"
-                font-family="monospace"
-              >
-                /WSradio
-              </text>
-              <text
-                x="8"
-                y="29"
-                fill="#8899aa"
-                font-size="9"
-                font-family="inherit"
-              >
-                JSON · fullState + partial
-              </text>
+              <rect x="0" y="0" width="195" height="36" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+              <text x="8" y="15" fill="#00ff41" font-size="9" font-family="monospace">/WSradio</text>
+              <text x="8" y="29" fill="#a8c5b5" font-size="9" font-family="inherit">JSON · fullState + partial</text>
             </g>
             <g transform="translate(215,145)">
-              <rect
-                x="0"
-                y="0"
-                width="195"
-                height="36"
-                rx="6"
-                fill="rgba(255,255,255,0.03)"
-                stroke="rgba(255,255,255,0.05)"
-                stroke-width="1"
-              />
-              <text
-                x="8"
-                y="15"
-                fill="#2ecc71"
-                font-size="9"
-                font-family="monospace"
-              >
-                /WSaudioRX
-              </text>
-              <text
-                x="8"
-                y="29"
-                fill="#8899aa"
-                font-size="9"
-                font-family="inherit"
-              >
-                1B tag + Opus / PCM
-              </text>
+              <rect x="0" y="0" width="195" height="36" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+              <text x="8" y="15" fill="#00ff41" font-size="9" font-family="monospace">/WSaudioRX</text>
+              <text x="8" y="29" fill="#a8c5b5" font-size="9" font-family="inherit">1B tag + Opus / PCM</text>
             </g>
             <g transform="translate(430,145)">
-              <rect
-                x="0"
-                y="0"
-                width="195"
-                height="36"
-                rx="6"
-                fill="rgba(255,255,255,0.03)"
-                stroke="rgba(255,255,255,0.05)"
-                stroke-width="1"
-              />
-              <text
-                x="8"
-                y="15"
-                fill="#e67e22"
-                font-size="9"
-                font-family="monospace"
-              >
-                /WSaudioTX
-              </text>
-              <text
-                x="8"
-                y="29"
-                fill="#8899aa"
-                font-size="9"
-                font-family="inherit"
-              >
-                Mic uplink · Opus 64kbps CBR
-              </text>
+              <rect x="0" y="0" width="195" height="36" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+              <text x="8" y="15" fill="#e67e22" font-size="9" font-family="monospace">/WSaudioTX</text>
+              <text x="8" y="29" fill="#a8c5b5" font-size="9" font-family="inherit">Mic uplink · Opus 64kbps CBR</text>
             </g>
             <g transform="translate(645,145)">
-              <rect
-                x="0"
-                y="0"
-                width="195"
-                height="36"
-                rx="6"
-                fill="rgba(255,255,255,0.03)"
-                stroke="rgba(255,255,255,0.05)"
-                stroke-width="1"
-              />
-              <text
-                x="8"
-                y="15"
-                fill="#9b59b6"
-                font-size="9"
-                font-family="monospace"
-              >
-                /WSspectrum
-              </text>
-              <text
-                x="8"
-                y="29"
-                fill="#8899aa"
-                font-size="9"
-                font-family="inherit"
-              >
-                850 uint8 · ~21 fps
-              </text>
+              <rect x="0" y="0" width="195" height="36" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+              <text x="8" y="15" fill="#9b59b6" font-size="9" font-family="monospace">/WSspectrum</text>
+              <text x="8" y="29" fill="#a8c5b5" font-size="9" font-family="inherit">850 uint8 · ~21 fps</text>
             </g>
           </svg>
         </div>
@@ -942,14 +564,10 @@
             <div class="label"><i class="fas fa-plug"></i> Serial CAT</div>
             <div class="endpoint">CP210x UART · 38400 bps</div>
             <div class="dir">Yaesu ASCII CMD;</div>
-            <div class="payload">
-              Frequency, mode, VFO, filters, gains, PTT, meters
-            </div>
+            <div class="payload">Frequency, mode, VFO, filters, gains, PTT, meters</div>
           </div>
           <div class="arch-card">
-            <div class="label">
-              <i class="fas fa-chart-line"></i> FT4222 SPI Scope
-            </div>
+            <div class="label"><i class="fas fa-chart-line"></i> FT4222 SPI Scope</div>
             <div class="endpoint">scope_pipe subprocess</div>
             <div class="dir">ctypes → libft4222 + libftd2xx</div>
             <div class="payload">4096-byte blocks, 850-point FFT waterfall</div>
@@ -961,77 +579,49 @@
             <div class="payload">RX 48kHz Int16 · TX 44.1kHz mono</div>
           </div>
           <div class="arch-card">
-            <div class="label">
-              <i class="fas fa-network-wired"></i> WebSocket API
-            </div>
+            <div class="label"><i class="fas fa-network-wired"></i> WebSocket API</div>
             <div class="endpoint">4 endpoints · Token auth</div>
             <div class="dir">JSON control + Binary audio/spectrum</div>
-            <div class="payload">
-              REST: /api/status, /api/auth, /api/mem_channels
-            </div>
+            <div class="payload">REST: /api/status, /api/auth, /api/mem_channels</div>
           </div>
         </div>
       </div>
     </section>
 
-
     <!-- Key Numbers -->
-    <section class="section" id="numbers" style="background: var(--bg-secondary)">
+    <section class="scope-section scope-section-alt" id="numbers">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">Key Numbers</span>
-          <h2 class="section-title">Spectrum, Audio, Serial — by the Numbers</h2>
-        </div>
+        <div class="section-label">Key Numbers</div>
+        <h2 class="section-title">Spectrum, Audio, Serial — by the Numbers</h2>
 
         <div class="perf-grid">
           <div class="perf-card">
             <div class="metric">850-pt</div>
-            <div class="metric-label">
-              FFT Spectrum<br /><small>Per frame from FT4222 SPI</small>
-            </div>
+            <div class="metric-label">FFT Spectrum<br /><small>Per frame from FT4222 SPI</small></div>
           </div>
           <div class="perf-card">
             <div class="metric">~21 fps</div>
-            <div class="metric-label">
-              Real Spectrum Rate<br /><small>4096B blocks, 0xFF01EE01 sync</small>
-            </div>
+            <div class="metric-label">Real Spectrum Rate<br /><small>4096B blocks, 0xFF01EE01 sync</small></div>
           </div>
           <div class="perf-card">
             <div class="metric">120</div>
-            <div class="metric-label">
-              Waterfall Lines<br /><small>History depth</small>
-            </div>
+            <div class="metric-label">Waterfall Lines<br /><small>History depth</small></div>
           </div>
           <div class="perf-card">
             <div class="metric">48kHz</div>
-            <div class="metric-label">
-              Codec Domain<br /><small>Opus 64kbps CBR, 12× vs PCM</small>
-            </div>
+            <div class="metric-label">Codec Domain<br /><small>Opus 64kbps CBR, 12× vs PCM</small></div>
           </div>
           <div class="perf-card">
             <div class="metric">0.25s</div>
-            <div class="metric-label">
-              Poll Timeout Ceiling<br /><small>PTT never waits on a query</small>
-            </div>
+            <div class="metric-label">Poll Timeout Ceiling<br /><small>PTT never waits on a query</small></div>
           </div>
           <div class="perf-card">
-            <div class="metric">409</div>
-            <div class="metric-label">
-              Hardware-Free Tests<br /><small>Green on every build</small>
-            </div>
+            <div class="metric">439</div>
+            <div class="metric-label">Hardware-Free Tests<br /><small>Green on every build</small></div>
           </div>
         </div>
 
-        <h3
-          style="
-            text-align: center;
-            color: var(--text-primary);
-            margin-top: 3rem;
-            margin-bottom: 1.5rem;
-          "
-        >
-          Technology Stack
-        </h3>
+        <h3 style="text-align: center; color: var(--scope-text); margin-top: 3rem; margin-bottom: 1.5rem">Technology Stack</h3>
         <div class="tech-stack">
           <span class="tech-tag">FastAPI + Uvicorn</span>
           <span class="tech-tag">asyncio</span>
@@ -1048,19 +638,17 @@
     </section>
 
     <!-- iOS App -->
-    <section class="section" id="ios" style="background: var(--bg-primary)">
+    <section class="scope-section" id="ios">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label">iOS App</span>
-          <h2 class="section-title">Native iPhone Client</h2>
-          <p class="section-subtitle">
-            SwiftUI companion app (iOS 17+) — same 4-channel WebSocket protocol
-            as the browser, tuned for one-handed mobile operation.
-          </p>
-        </div>
+        <div class="section-label">iOS App</div>
+        <h2 class="section-title">Native iPhone Client</h2>
+        <p class="section-subtitle">
+          SwiftUI companion app (iOS 17+) — same 4-channel WebSocket protocol
+          as the browser, tuned for one-handed mobile operation.
+        </p>
 
-        <div class="features-grid">
-          <div class="feature-card animate">
+        <div class="scope-card-grid">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-broadcast-tower"></i></div>
             <h3>Full Radio Control</h3>
             <p>
@@ -1074,7 +662,7 @@
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-water"></i></div>
             <h3>Waterfall + Meters</h3>
             <p>
@@ -1084,11 +672,11 @@
             </p>
             <ul>
               <li>Same binary spectrum frames as the browser</li>
-              <li>Dark amber theme, portrait + landscape</li>
+              <li>Portrait + landscape</li>
             </ul>
           </div>
 
-          <div class="feature-card animate">
+          <div class="scope-card">
             <div class="icon"><i class="fas fa-microphone"></i></div>
             <h3>Opus Voice RX/TX</h3>
             <p>
@@ -1102,20 +690,12 @@
           </div>
         </div>
 
-        <div
-          style="
-            background: rgba(230, 126, 34, 0.08);
-            border: 1px solid rgba(230, 126, 34, 0.4);
-            border-radius: 12px;
-            padding: 1.25rem 1.5rem;
-            margin-top: 2rem;
-          "
-        >
-          <p style="color: var(--text-primary); margin: 0 0 0.5rem">
+        <div class="callout callout-warn" style="margin-top: 2rem">
+          <p style="color: var(--scope-text); margin: 0 0 0.5rem">
             <i class="fas fa-triangle-exclamation" style="color: #e67e22"></i>
             <strong>Early access — build from source</strong>
           </p>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0">
+          <p style="color: var(--scope-text-muted); font-size: 0.9rem; margin: 0">
             Requires a physical iPhone (simulator unsupported — bundled libopus
             is arm64-device-only), iOS 17+, Xcode 15 + XcodeGen, and a
             TLS-enabled server. The P0 PTT-safety issues from the 2026-07-20
@@ -1126,7 +706,7 @@
         <div style="text-align: center; margin-top: 2rem">
           <a
             href="https://github.com/cheenle/mrrc_ft710/tree/main/FT710Mobile"
-            class="btn btn-secondary btn-large"
+            class="scope-btn"
             target="_blank"
             rel="noopener"
           >
@@ -1137,59 +717,48 @@
     </section>
 
     <!-- SDD Docs -->
-    <section class="section" id="sdd" style="background: var(--bg-secondary)">
+    <section class="scope-section scope-section-alt" id="sdd">
       <div class="container" style="text-align: center">
-        <div class="section-header">
-          <span class="section-label">Documentation</span>
-          <h2 class="section-title">Software Design Description</h2>
-          <p class="section-subtitle">
-            IBM TeamSD methodology &middot; 15 chapters &middot;
-            <strong>V2.9</strong> &middot; Architecture decisions, component
-            model, PTT safety, and full version history.
-          </p>
-        </div>
-        <div
-          style="
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-          "
-        >
-          <a href="sdd.html" class="btn btn-primary btn-large">
-            <i class="fas fa-book"></i> Browse SDD
-          </a>
-          <a href="sdd/index.html" class="btn btn-secondary btn-large">
-            <i class="fas fa-list"></i> All Chapters
-          </a>
+        <div class="section-label">Documentation</div>
+        <h2 class="section-title">Software Design Description</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto">
+          IBM TeamSD methodology · 15 chapters ·
+          <strong>V2.9</strong> · Architecture decisions, component
+          model, PTT safety, and full version history.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap">
+          <a href="sdd.html" class="scope-btn scope-btn-primary"><i class="fas fa-book"></i> Browse SDD</a>
+          <a href="sdd/index.html" class="scope-btn"><i class="fas fa-list"></i> All Chapters</a>
         </div>
         <div class="tech-stack" style="margin-top: 1.5rem">
-          <span class="tech-tag"
-            ><i class="fas fa-check-circle" style="color: var(--accent)"></i>
-            AD-001&ndash;015</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-check-circle" style="color: var(--accent)"></i> 65
-            NFRs</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-check-circle" style="color: var(--accent)"></i> 8
-            Use Cases</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-check-circle" style="color: var(--accent)"></i>
-            7-Layer PTT Safety</span
-          >
-          <span class="tech-tag"
-            ><i class="fas fa-check-circle" style="color: var(--accent)"></i>
-            Feasibility Assessment</span
-          >
+          <span class="tech-tag"><i class="fas fa-check-circle" style="color: var(--scope-primary)"></i> AD-001–015</span>
+          <span class="tech-tag"><i class="fas fa-check-circle" style="color: var(--scope-primary)"></i> 65 NFRs</span>
+          <span class="tech-tag"><i class="fas fa-check-circle" style="color: var(--scope-primary)"></i> 8 Use Cases</span>
+          <span class="tech-tag"><i class="fas fa-check-circle" style="color: var(--scope-primary)"></i> 7-Layer PTT Safety</span>
+          <span class="tech-tag"><i class="fas fa-check-circle" style="color: var(--scope-primary)"></i> Feasibility Assessment</span>
         </div>
       </div>
     </section>
 
+    <!-- Community -->
+    <section class="scope-section" id="community">
+      <div class="container" style="text-align: center">
+        <div class="section-label">Community</div>
+        <h2 class="section-title">Join the Conversation</h2>
+        <p class="section-subtitle" style="margin-left: auto; margin-right: auto">
+          Scan the QR code with WeChat to join the MRRC-HAM group.
+        </p>
+        <div class="scope-card" style="display: inline-block; padding: 1.25rem; max-width: 280px">
+          <img src="images/qr-wechat-group.jpg" alt="WeChat QR code for MRRC-HAM group" style="border-radius: var(--scope-radius)" />
+        </div>
+        <p style="color: var(--scope-text-muted); font-size: 0.85rem; margin-top: 1rem">
+          QR code valid until Aug 29, 2026. Will be updated when refreshed.
+        </p>
+      </div>
+    </section>
+
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="scope-footer">
       <div class="container">
         <div class="footer-grid">
           <div class="footer-section">
@@ -1208,49 +777,28 @@
               <li><a href="#download">Download</a></li>
               <li><a href="#architecture">Architecture</a></li>
               <li><a href="#start">Quick Start</a></li>
+              <li><a href="zh/index.html">中文</a></li>
             </ul>
           </div>
           <div class="footer-section">
             <h4>Resources</h4>
             <ul>
-              <li>
-                <a href="downloads/MRRC-FT710-Setup.exe"
-                  ><i class="fab fa-windows"></i> Windows Installer v1.8.0</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/cheenle/mrrc_ft710"
-                  target="_blank"
-                  rel="noopener"
-                  >GitHub</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/cheenle/mrrc_ft710/blob/main/README.md"
-                  target="_blank"
-                  rel="noopener"
-                  >README</a
-                >
-              </li>
+              <li><a href="downloads/MRRC-FT710-Setup.exe"><i class="fab fa-windows"></i> Windows Installer v1.8.0</a></li>
+              <li><a href="https://github.com/cheenle/mrrc_ft710" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/cheenle/mrrc_ft710/blob/main/README.md" target="_blank" rel="noopener">README</a></li>
               <li><a href="sdd.html">SDD Docs</a></li>
-              <li>
-                <a
-                  href="https://github.com/cheenle/mrrc_ft710/tree/main/SDD"
-                  target="_blank"
-                  rel="noopener"
-                  >SDD Source</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/cheenle/mrrc_ft710/blob/main/LICENSE"
-                  target="_blank"
-                  rel="noopener"
-                  >GPLv3 License</a
-                >
-              </li>
+              <li><a href="https://github.com/cheenle/mrrc_ft710/tree/main/SDD" target="_blank" rel="noopener">SDD Source</a></li>
+              <li><a href="https://github.com/cheenle/mrrc_ft710/blob/main/LICENSE" target="_blank" rel="noopener">GPLv3 License</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>VLSC Ecosystem</h4>
+            <ul>
+              <li><a href="/mrrc_modern/">MRRC Modern</a></li>
+              <li><a href="/efhw/">EFHW Tuner</a></li>
+              <li><a href="/mrrc_ft8/">MRRC FT-8</a></li>
+              <li><a href="/sunmrrc/">SunMRRC</a></li>
+              <li><a href="/sunsdrmobile/">SunsdrMobile</a></li>
             </ul>
           </div>
         </div>
@@ -1258,31 +806,12 @@
           <p>
             &copy; 2026 MRRC FT-710 Project. Open Source under GPLv3 License. ·
             FT-710 and Yaesu are trademarks of
-            <a href="https://www.yaesu.com/" style="color: var(--accent)"
-              >Yaesu Musen Co., Ltd.</a
-            >.
+            <a href="https://www.yaesu.com/" target="_blank" rel="noopener">Yaesu Musen Co., Ltd.</a>.
           </p>
         </div>
       </div>
     </footer>
 
-    <script>
-      function toggleMobileMenu() {
-        document.querySelector(".nav-links").classList.toggle("active");
-      }
-      document.querySelectorAll('a[href^="#"]').forEach((a) => {
-        a.addEventListener("click", function (e) {
-          e.preventDefault();
-          const t = document.querySelector(this.getAttribute("href"));
-          if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      });
-      const nav = document.querySelector(".navbar");
-      window.addEventListener("scroll", () => {
-        nav.style.background =
-          window.scrollY > 50 ? "rgba(10,10,10,0.98)" : "rgba(10,10,10,0.92)";
-      });
-    </script>
-    <script src="js/global-nav.js?v=2" defer data-gn="1"></script>
+    <script src="js/scope.js?v=1" defer></script>
   </body>
 </html>

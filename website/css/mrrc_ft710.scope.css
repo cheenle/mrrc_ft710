@@ -1,0 +1,288 @@
+/* MRRC FT-710 site-specific Scope.css overrides */
+
+.scope-site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--scope-font-mono);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--scope-text);
+  white-space: nowrap;
+}
+.scope-site-brand i { color: var(--scope-primary); }
+
+.scope-site-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.scope-hero {
+  position: relative;
+  padding: calc(var(--scope-gn-h) + var(--scope-nav-h) + 4rem) 0 5rem;
+  background:
+    radial-gradient(circle at 70% 30%, rgba(0, 255, 65, 0.08), transparent 40%),
+    var(--scope-bg);
+  overflow: hidden;
+}
+.scope-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at 50% 0%, black 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle at 50% 0%, black 0%, transparent 70%);
+}
+.scope-hero .container { position: relative; z-index: 1; }
+.scope-hero h1 {
+  font-family: var(--scope-font-mono);
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 700;
+  margin: 0 0 1rem;
+  line-height: 1.1;
+}
+.scope-hero p {
+  color: var(--scope-text-2);
+  font-size: 1.15rem;
+  max-width: 700px;
+  margin: 0 0 2rem;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.scope-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+.scope-card-grid .scope-card h3 {
+  margin: 0.75rem 0 0.5rem;
+  font-family: var(--scope-font-mono);
+  font-size: 1.05rem;
+}
+.scope-card-grid .scope-card p {
+  color: var(--scope-text-2);
+  font-size: 0.95rem;
+  margin: 0 0 0.75rem;
+}
+.scope-card-grid .scope-card ul {
+  color: var(--scope-text-2);
+  font-size: 0.85rem;
+  padding-left: 1.2rem;
+  margin: 0;
+}
+.scope-card-grid .scope-card li { margin-bottom: 0.25rem; }
+.scope-card-grid .icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--scope-radius);
+  background: rgba(0, 255, 65, 0.1);
+  border: 1px solid var(--scope-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--scope-primary);
+  font-size: 1.1rem;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.step {
+  background: var(--scope-surface-2);
+  border: 1px solid var(--scope-border);
+  border-radius: var(--scope-radius);
+  padding: 1.25rem;
+}
+.step h4 {
+  margin: 0 0 0.5rem;
+  font-family: var(--scope-font-mono);
+  font-size: 0.95rem;
+  color: var(--scope-text);
+}
+.step p {
+  color: var(--scope-text-2);
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+}
+.step code {
+  display: block;
+  font-family: var(--scope-font-mono);
+  font-size: 0.78rem;
+  background: var(--scope-surface);
+  border: 1px solid var(--scope-border);
+  border-radius: var(--scope-radius);
+  padding: 0.5rem;
+  color: var(--scope-primary);
+  word-break: break-word;
+}
+
+.perf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+.perf-card {
+  background: var(--scope-surface);
+  border: 1px solid var(--scope-border);
+  border-radius: var(--scope-radius);
+  padding: 1.25rem;
+  text-align: center;
+}
+.perf-card .metric {
+  font-family: var(--scope-font-mono);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--scope-primary);
+  margin-bottom: 0.5rem;
+}
+.perf-card .metric-label {
+  color: var(--scope-text-2);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.tech-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--scope-font-mono);
+  font-size: 0.78rem;
+  background: var(--scope-surface);
+  border: 1px solid var(--scope-border);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  color: var(--scope-text-2);
+}
+
+.arch-diagram {
+  background: var(--scope-surface);
+  border: 1px solid var(--scope-border);
+  border-radius: var(--scope-radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+}
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.arch-card {
+  background: var(--scope-surface-2);
+  border: 1px solid var(--scope-border);
+  border-radius: var(--scope-radius);
+  padding: 1rem;
+  font-size: 0.85rem;
+}
+.arch-card .label {
+  font-family: var(--scope-font-mono);
+  font-weight: 600;
+  color: var(--scope-primary);
+  margin-bottom: 0.4rem;
+}
+.arch-card .endpoint,
+.arch-card .dir,
+.arch-card .payload {
+  color: var(--scope-text-2);
+  margin-bottom: 0.25rem;
+}
+
+.scope-footer {
+  background: var(--scope-surface);
+  border-top: 1px solid var(--scope-border);
+  padding: 3rem 0 1.5rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.footer-section h4 {
+  font-family: var(--scope-font-mono);
+  font-size: 0.95rem;
+  margin: 0 0 0.75rem;
+  color: var(--scope-text);
+}
+.footer-section p,
+.footer-section li {
+  color: var(--scope-text-2);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-section a { color: var(--scope-text-2); }
+.footer-section a:hover { color: var(--scope-primary); }
+.footer-bottom {
+  border-top: 1px solid var(--scope-border);
+  padding-top: 1.5rem;
+  text-align: center;
+  color: var(--scope-text-muted);
+  font-size: 0.8rem;
+}
+
+.callout {
+  background: rgba(0, 255, 65, 0.06);
+  border: 1px solid var(--scope-border);
+  border-radius: var(--scope-radius);
+  padding: 1.25rem 1.5rem;
+}
+.callout-warn {
+  background: rgba(230, 126, 34, 0.08);
+  border-color: rgba(230, 126, 34, 0.4);
+}
+
+/* Mobile nav: wrap to centered rows instead of overflowing/hamburger */
+@media (max-width: 768px) {
+  .scope-site-nav { height: auto; min-height: var(--scope-nav-h); }
+  .scope-site-nav-inner {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--scope-nav-h);
+    gap: 0.5rem;
+    padding: 0.5rem 1.1rem;
+  }
+  .scope-site-brand { order: 1; }
+  .scope-site-nav-actions { order: 2; }
+  .scope-site-nav-toggle { display: none; }
+  .scope-site-nav-links {
+    order: 3;
+    display: flex !important;
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    padding: 0;
+    background: transparent;
+    border: none;
+  }
+  .scope-site-nav-links a {
+    padding: 0.15rem 0;
+    font-size: 0.85rem;
+  }
+  body.scope-gn-on { padding-top: calc(var(--scope-gn-h) + var(--scope-nav-h)); }
+  body.scope-gn-on .scope-site-nav { top: var(--scope-gn-h); }
+  .scope-hero { padding-top: calc(var(--scope-gn-h) + var(--scope-nav-h) + 3rem); }
+}
