@@ -15,11 +15,12 @@
   if (!SITE) {
     var p = location.pathname.replace(/\/+$/, '');
     if (p === '' || p === '/index.html' || /(^|\/)portal\//.test(p)) SITE = 'portal';
-    else if (/\/fde\.html/.test(p)) SITE = 'fde';
+    else if (/\/agentic\.html/.test(p)) SITE = 'agentic';
     else if (/\/mrrc\//.test(p)) SITE = 'mrrc';
     else if (/\/sunmrrc\//.test(p)) SITE = 'sunmrrc';
     else if (/\/sunsdrmobile\//.test(p)) SITE = 'sunsdrmobile';
     else if (/\/mrrc_ft710\//.test(p)) SITE = 'mrrc_ft710';
+    else if (/\/mrrc_modern\//.test(p)) SITE = 'mrrc_modern';
     else if (/\/sdd\//.test(p)) SITE = 'sunmrrc';
     else SITE = 'portal';
   }
@@ -31,9 +32,10 @@
   // Absolute paths (sites live under www.vlsc.net)
   var PATHS = {
     portal: '/',
-    fde: '/fde.html',
+    agentic: '/agentic.html',
     mrrc: '/mrrc/',
     mrrc_ft710: '/mrrc_ft710/',
+    mrrc_modern: '/mrrc_modern/',
     sunmrrc: '/sunmrrc/',
     sunsdrmobile: '/sunsdrmobile/',
     blog: '/blog/'
@@ -90,7 +92,7 @@
       'backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}' +
       '.vlsc-to-top.show{opacity:1;visibility:visible;transform:translateY(0);}' +
       '.vlsc-to-top:hover{border-color:#f39c12;background:rgba(243,156,18,0.15);}' +
-      '@media(max-width:768px){.vlsc-gn-links{gap:0.85rem;}.vlsc-gn-inner{padding:0 1.25rem;}.vlsc-to-top{right:1rem;bottom:1rem;}}';
+      '@media(max-width:768px){:root{--gn-h:72px;}.vlsc-gn{height:auto;min-height:var(--gn-h);}.vlsc-gn-inner{flex-wrap:wrap;height:auto;min-height:var(--gn-h);padding:0.4rem 1.25rem;}.vlsc-gn-brand{order:1;}.vlsc-gn-gh{order:2;}.vlsc-gn-links{order:3;width:100%;justify-content:center;flex-wrap:wrap;gap:0.35rem 0.75rem;padding-top:0.2rem;}.vlsc-gn-links a{padding:0.1rem 0;}.vlsc-to-top{right:1rem;bottom:1rem;}}';
     (document.head || document.documentElement).appendChild(fb);
   }
 
@@ -104,9 +106,10 @@
         '<span>VLSC<span class="dot">·</span>Projects</span>' +
       '</a>' +
       '<nav class="vlsc-gn-links">' +
-        siteLink('fde', 'FDE') +
+        siteLink('agentic', 'Agentic') +
         siteLink('mrrc', 'MRRC') +
         siteLink('mrrc_ft710', 'FT-710') +
+        siteLink('mrrc_modern', 'Modern') +
         siteLink('sunmrrc', 'SunMRRC') +
         siteLink('sunsdrmobile', 'SunsdrMobile') +
         siteLink('blog', 'Blog') +
@@ -228,6 +231,18 @@
     adsenseScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7442510147240155';
     adsenseScript.crossOrigin = 'anonymous';
     document.head.appendChild(adsenseScript);
+  }
+
+  // ── 9. 反馈系统 bootstrap（全站自动注入；admin/api 页面除外）──
+  if (location.hostname === 'www.vlsc.net'
+      && !/\/feedback\/(admin|api)/.test(location.pathname)) {
+    var fbCss = document.createElement('link');
+    fbCss.rel = 'stylesheet';
+    fbCss.href = '/feedback/static/feedback.css?v=1';
+    (document.head || document.documentElement).appendChild(fbCss);
+    var fbJs = document.createElement('script');
+    fbJs.src = '/feedback/static/feedback.js?v=1';
+    document.body.appendChild(fbJs);
   }
 
 })();
