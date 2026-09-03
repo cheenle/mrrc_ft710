@@ -364,3 +364,16 @@
 		padding: 0.6rem 0;
 	}
 }
+
+/* Mobile navbar wrap to avoid overlap */
+@media (max-width: 768px) {
+  .navbar-content { flex-wrap: wrap; }
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding-top: 0.5rem;
+  }
+  .nav-links li { margin: 0 0.5rem; }
+}
