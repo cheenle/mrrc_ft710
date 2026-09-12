@@ -1,3 +1,11 @@
+> **⚠️ Archived 2026-09-12 — merged into [MRRC Modern](https://github.com/cheenle/mrrc_modern).**
+>
+> `mrrc_modern` is a strict superset: it drives the FT-710 *and* the IC-7300 / IC-7300MK2
+> through a pluggable `RadioBackend`. This repository is read-only and its website
+> (<https://www.vlsc.net/mrrc_ft710/>) 301-redirects to <https://www.vlsc.net/mrrc_modern/>.
+> Nothing here is withdrawn — the history, the SDD and the 17 registered constraints remain
+> valid as a record. See [ARCHIVED.md](ARCHIVED.md).
+
 # FT-710 Web Control
 
 Web-based remote control server for the [Yaesu FT-710](https://www.yaesu.com/) HF/50MHz transceiver. Full browser-based control from any modern device — bidirectional audio (RX/TX) with Opus compression, real-time FFT spectrum plot + waterfall, S-meter, frequency/mode/filter control, multi-meter telemetry (PWR/ALC/SWR/Id/Vd), PTT management, and memory channels. Mobile-first responsive UI optimized for iPhone/iOS Safari.

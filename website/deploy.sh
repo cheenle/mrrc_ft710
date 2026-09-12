@@ -1,6 +1,23 @@
 #!/bin/bash
 # MRRC FT-710 Website — Deploy to www.vlsc.net/mrrc_ft710/
+#
+# ARCHIVED 2026-09-12. This project was merged into MRRC Modern and the site
+# now 301-redirects to /mrrc_modern/. Deployment is disabled below.
 set -e
+
+# ── Archive guard ──────────────────────────────────────────────────────────
+# The live site is gone: nginx `location ^~ /mrrc_ft710/` returns 301 to
+# /mrrc_modern/, the server directory has been deleted, and the GitHub repo is
+# archived read-only. Deploying here would resurrect a site nothing links to.
+# Comment out the guard only for an emergency hotfix that cannot wait for a
+# merge into mrrc_modern.
+echo "This project is archived (2026-09-12) and merged into MRRC Modern."
+echo "  Successor: https://github.com/cheenle/mrrc_modern"
+echo "  Live site: https://www.vlsc.net/mrrc_modern/"
+echo ""
+echo "Deployment is disabled. To ship an emergency hotfix, comment out this guard."
+exit 1
+# ──────────────────────────────────────────────────────────────────────────
 
 # Configuration
 LOCAL_DIR="/Users/cheenle/HAM/mrrc_ft710/website"
